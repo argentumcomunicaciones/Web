@@ -197,7 +197,7 @@
         window.location.href = '/';
       }, 3500);
     } else {
-      const registroUrl = `${SCRIPT_URL}?email=${encodeURIComponent('Asesoría MP #' + paymentId)}&curso=${encodeURIComponent('Asesoría Técnica 1 a 1 | ElectroLab')}&monto=20000`;
+      const registroUrl = `${SCRIPT_URL}?email=${encodeURIComponent('Asesoría MP #' + paymentId)}&curso=${encodeURIComponent('Asesoría Técnica 1 a 1 | ElectroLab')}&monto=30000`;
       fetch(registroUrl, { mode: 'no-cors' }).catch(err => console.error("Error registrando en Sheets:", err));
     }
   </script>

@@ -1272,11 +1272,11 @@
     if (!priceEl || !actionsEl) return;
 
     if (currency === 'ARS') {
-      priceEl.textContent = "$ 20.000 ARS / sesión";
+      priceEl.textContent = "$ 30.000 ARS / sesión";
       actionsEl.innerHTML = `
-        <button type="button" onclick="pagarConMercadoPago('Asesoría Técnica 1 a 1 | ElectroLab', 20000, 'asesoria', event)" class="btn-primary-consulting w-full sm:w-auto font-bold py-3.5 px-8 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <button type="button" onclick="pagarConMercadoPago('Asesoría Técnica 1 a 1 | ElectroLab', 30000, 'asesoria', event)" class="btn-primary-consulting w-full sm:w-auto font-bold py-3.5 px-8 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 shadow-lg transition-all flex items-center justify-center gap-2 cursor-pointer">
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14.5v-9l6 4.5-6 4.5z"/></svg>
-          <span>Abonar Asesoría ($ 20.000 ARS)</span>
+          <span>Abonar Asesoría ($ 30.000 ARS)</span>
         </button>
       `;
       if (noteEl) {
