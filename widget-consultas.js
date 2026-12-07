@@ -112,15 +112,21 @@
     const trigger = document.getElementById('elw-trigger');
     const closeBtn = document.getElementById('elw-close-btn');
     let isOpen = false;
+    let currentStep = 'menu';
 
-    function setOpen(next) {
+    function setOpen(next, resetOnClose) {
       isOpen = next;
       panel.classList.toggle('elw-open', isOpen);
       panel.setAttribute('aria-hidden', String(!isOpen));
       trigger.setAttribute('aria-expanded', String(isOpen));
+      if (!isOpen && resetOnClose) {
+        currentStep = 'menu';
+        renderMenu();
+      }
     }
 
     function renderMenu() {
+      currentStep = 'menu';
       body.innerHTML = `
         <p class="elw-intro">Seleccioná el área de tu consulta para derivarte al canal correcto:</p>
         <div class="elw-options">
@@ -182,18 +188,22 @@
       `;
 
       body.querySelectorAll('[data-elw-opt]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
+        btn.addEventListener('click', function (e) {
+          e.preventDefault();
+          e.stopPropagation();
           const key = btn.getAttribute('data-elw-opt');
           if (key === 'academia') {
             renderAcademiaView();
           } else if (B2B_OPTIONS[key]) {
             renderFormView(key);
           }
+          setOpen(true, false);
         });
       });
     }
 
     function renderAcademiaView() {
+      currentStep = 'academia';
       body.innerHTML = `
         <button type="button" class="elw-back" id="elw-back-btn">&larr; Volver</button>
         <div class="elw-topic-box">
@@ -227,20 +237,27 @@
         </div>
       `;
 
-      document.getElementById('elw-back-btn').addEventListener('click', renderMenu);
+      document.getElementById('elw-back-btn').addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        renderMenu();
+        setOpen(true, false);
+      });
 
       const asesoriaLink = document.getElementById('elw-asesoria-link');
       if (asesoriaLink) {
-        asesoriaLink.addEventListener('click', function () {
+        asesoriaLink.addEventListener('click', function (e) {
+          e.stopPropagation();
           const localTarget = document.getElementById('asesoria');
           if (localTarget) {
-            setOpen(false);
+            setOpen(false, true);
           }
         });
       }
     }
 
     function renderFormView(key) {
+      currentStep = key;
       const cfg = B2B_OPTIONS[key];
       body.innerHTML = `
         <button type="button" class="elw-back" id="elw-back-btn">&larr; Volver</button>
@@ -265,16 +282,28 @@
         </form>
       `;
 
-      document.getElementById('elw-back-btn').addEventListener('click', renderMenu);
+      document.getElementById('elw-back-btn').addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        renderMenu();
+        setOpen(true, false);
+      });
 
       const f1 = document.getElementById('elw-f1');
       if (f1) {
-        setTimeout(function () { f1.focus(); }, 60);
+        setTimeout(function () {
+          if (isOpen && currentStep === key) f1.focus();
+        }, 60);
       }
 
       const form = document.getElementById('elw-guided-form');
+      form.addEventListener('click', function (e) {
+        e.stopPropagation();
+      });
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        e.stopPropagation();
         const v1 = (document.getElementById('elw-f1').value || '').trim();
         const v2 = (document.getElementById('elw-f2').value || '').trim();
         if (!v1 || !v2) return;
@@ -286,28 +315,45 @@
 
         const waUrl = 'https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(message);
         window.open(waUrl, '_blank', 'noopener,noreferrer');
+        setOpen(false, true);
       });
     }
 
     renderMenu();
 
-    trigger.addEventListener('click', function () {
-      setOpen(!isOpen);
+    // Evitar propagación de clics internos hacia el listener global del documento
+    panel.addEventListener('click', function (e) {
+      e.stopPropagation();
     });
 
-    closeBtn.addEventListener('click', function () {
-      setOpen(false);
+    trigger.addEventListener('click', function (e) {
+      e.stopPropagation();
+      if (isOpen) {
+        setOpen(false, true);
+      } else {
+        renderMenu();
+        setOpen(true, false);
+      }
+    });
+
+    closeBtn.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      setOpen(false, true);
     });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && isOpen) {
-        setOpen(false);
+        setOpen(false, true);
       }
     });
 
     document.addEventListener('click', function (e) {
-      if (isOpen && !root.contains(e.target)) {
-        setOpen(false);
+      if (!isOpen) return;
+      const path = typeof e.composedPath === 'function' ? e.composedPath() : [];
+      const clickedInside = path.indexOf(root) !== -1 || root.contains(e.target);
+      if (!clickedInside) {
+        setOpen(false, true);
       }
     });
   }
