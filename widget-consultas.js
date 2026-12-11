@@ -207,7 +207,7 @@
             <span class="elw-opt-arrow" aria-hidden="true">&rarr;</span>
           </a>
 
-          <a href="./academia.html#asesoria" id="elw-asesoria-link" class="elw-link-card">
+          <a href="./asesoria.html" id="elw-asesoria-link" class="elw-link-card">
             <span>
               <span class="elw-link-title">Agendar Asesoría Técnica 1 a 1 ($ 30.000 ARS)</span>
               <span class="elw-link-desc">Sesión de 60 min por Google Meet + grabación</span>
