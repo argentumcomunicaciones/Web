@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dirección General y Trayectoria — Daniel Esteban Barrio | ElectroLab Educativa</title>
+  <meta name="description" content="Conocé a Daniel Esteban Barrio, Fundador y Director General de ElectroLab Educativa, su equipo académico, objetivos institucionales, principios pedagógicos y trayectoria en UTN-INSPT, escuelas técnicas y robótica industrial ABB.">
+
+  <!-- Favicon -->
+  <link rel="icon" href="./logo.jpg">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#06b6d4',
+              blue: '#2563eb',
+              dark: '#060913',
+              card: '#0f172a',
+              emerald: '#10b981'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Google Fonts & Custom CSS -->
+  <link rel="stylesheet" href="./styles.css?v=4.5">
+  <link rel="stylesheet" href="./widget-consultas.css?v=1.1">
+</head>
+<body class="bg-[#060913] text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex flex-col circuit-grid-bg">
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-4">
+
+        <!-- Logo -->
+        <a href="./index.html" class="flex items-center gap-3 group shrink-0">
+          <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 p-0.5 overflow-hidden group-hover:border-cyan-400 transition-all shadow-md group-hover:shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+            <img src="./logo.jpg" alt="ElectroLab Educativa" class="w-full h-full object-cover rounded-lg">
+          </div>
+          <div class="flex flex-col justify-center select-none">
+            <span class="font-heading font-extrabold text-lg text-white tracking-tight leading-none group-hover:text-cyan-400 transition-colors">ElectroLab</span>
+            <span class="font-heading font-extrabold text-sm text-cyan-400 tracking-tight leading-none mt-1">Educativa</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav -->
+        <nav aria-label="Navegación principal" class="hidden xl:flex items-center gap-6 text-sm font-medium text-slate-300 whitespace-nowrap">
+          <a href="./index.html#soluciones" class="hover:text-cyan-400 transition-colors">Soluciones</a>
+          <a href="./direccion-y-trayectoria.html" class="text-cyan-400 font-semibold bg-cyan-500/10 border border-cyan-500/30 px-3 py-1.5 rounded-lg">Trayectoria</a>
+          <a href="./academia.html" class="hover:text-cyan-400 transition-colors">Academia</a>
+          <a href="./login.html" class="hover:text-cyan-400 transition-colors">Aula Virtual</a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+          <a href="./index.html" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700/80 hover:border-cyan-400 bg-slate-900/70 text-xs font-bold text-slate-200 hover:text-cyan-300 transition-all">
+            <span aria-hidden="true">&larr;</span>
+            <span>Volver a Inicio</span>
+          </a>
+          <a href="https://wa.me/5491123065347?text=Hola%20Daniel%2C%20vengo%20de%20la%20secci%C3%B3n%20de%20Direcci%C3%B3n%20y%20Trayectoria%20de%20ElectroLab%20Educativa%20y%20quisiera%20hacer%20una%20consulta..." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-heading font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-md hover:shadow-[0_0_18px_rgba(6,182,212,0.4)]">
+            <span>Contactar</span>
+          </a>
+          <button type="button" onclick="document.getElementById('srv-mobile-menu').classList.toggle('hidden')" aria-label="Abrir menú de navegación" class="xl:hidden p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="srv-mobile-menu" class="hidden xl:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-4 py-5 space-y-3 text-sm">
+      <a href="./direccion-y-trayectoria.html" class="block font-bold text-cyan-400">Dirección General y Trayectoria</a>
+      <a href="./capacitacion-b2b.html" class="block font-semibold text-slate-300 hover:text-cyan-400">01 · Capacitación Técnica para Empresas (B2B)</a>
+      <a href="./kits-institucionales.html" class="block font-semibold text-slate-300 hover:text-amber-400">02 · Capacitación Docente + Kits de Laboratorio</a>
+      <div class="pt-3 border-t border-slate-800 space-y-2.5">
+        <a href="./academia.html" class="block font-semibold text-cyan-300 hover:text-cyan-200">Academia (Cursos, Guías y Asesoría)</a>
+        <a href="./index.html" class="block font-semibold text-slate-400 hover:text-white">&larr; Volver a Inicio</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ================= PERFIL DE DIRECCIÓN GENERAL ================= -->
+    <section class="relative pt-12 pb-16 lg:pt-16 lg:pb-20 overflow-hidden">
+      <div class="absolute top-10 -left-24 w-96 h-96 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
+      <div class="absolute bottom-0 -right-24 w-96 h-96 bg-blue-600/10 rounded-full blur-3xl pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-10">
+
+        <!-- Breadcrumb -->
+        <div class="flex flex-wrap items-center gap-2 text-xs font-mono text-slate-400">
+          <a href="./index.html" class="hover:text-cyan-400 transition-colors">Inicio</a>
+          <span>/</span>
+          <span class="text-cyan-400 font-bold">Dirección General y Trayectoria</span>
+        </div>
+
+        <!-- Dirección General y Equipo Académico -->
+        <div class="bg-gradient-to-r from-slate-900/95 via-slate-900/90 to-cyan-950/35 border border-cyan-500/30 rounded-3xl p-7 sm:p-9 lg:p-10 shadow-[0_0_30px_rgba(6,182,212,0.12)]">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Portrait del Director General -->
+            <div class="lg:col-span-4 flex justify-center lg:justify-start">
+              <div class="relative w-full max-w-[280px] sm:max-w-[300px] aspect-[4/5] rounded-2xl overflow-hidden border border-cyan-500/40 bg-slate-950 shadow-[0_0_28px_rgba(6,182,212,0.18)]">
+                <img src="./assets/daniel-barrio-director.jpg"
+                     alt="Daniel Esteban Barrio — Fundador y Director General de ElectroLab Educativa"
+                     loading="lazy"
+                     onerror="this.onerror=null;this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20400%20500%22%3E%3Crect%20width%3D%22400%22%20height%3D%22500%22%20fill%3D%22%230f172a%22/%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20dominant-baseline%3D%22middle%22%20text-anchor%3D%22middle%22%20fill%3D%22%2322d3ee%22%20font-family%3D%22monospace%22%20font-size%3D%2218%22%3EDaniel%20Esteban%20Barrio%3C/text%3E%3C/svg%3E';"
+                     class="w-full h-full object-cover object-[50%_20%] contrast-105">
+                <div class="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-slate-950 via-slate-950/70 to-transparent"></div>
+                <div class="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-950/85 backdrop-blur-md border border-cyan-500/35 text-[10px] font-mono font-bold uppercase tracking-wider text-cyan-300">
+                    Dirección General
+                  </span>
+                  <span class="text-[10px] font-mono text-slate-300 bg-slate-950/80 backdrop-blur-md border border-slate-700/80 px-2 py-1 rounded-lg">
+                    UTN / INSPT
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Perfil Institucional, Liderazgo y Trayectoria -->
+            <div class="lg:col-span-8 space-y-5">
+              <div class="space-y-2.5">
+                <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-cyan-400">
+                  DIRECCIÓN GENERAL Y EQUIPO ACADÉMICO
+                </span>
+                <h1 class="text-3xl sm:text-4xl lg:text-5xl font-heading font-black text-white leading-tight tracking-tight">
+                  Daniel Esteban Barrio &mdash; <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">Fundador y Director General</span>
+                </h1>
+                <p class="text-xs sm:text-sm font-mono font-semibold text-cyan-300/95 leading-relaxed">
+                  Licenciado en Tecnología Educativa &middot; Profesor en Disciplinas Industriales (Electrónica)
+                </p>
+              </div>
+
+              <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+                Al frente de <strong class="text-white">ElectroLab Educativa</strong>, Daniel lidera junto a su <strong class="text-slate-100">equipo de trabajo</strong> &mdash;integrado por docentes técnicos, especialistas en electrónica y automatización, y desarrolladores de contenidos educativos&mdash; el diseño y la implementación de programas de capacitación técnica empresarial, capacitación docente en instituciones educativas, kits de laboratorio estandarizados y formación aplicada con Aula Virtual.
+              </p>
+
+              <!-- Respaldo y Trayectoria -->
+              <div class="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-5 sm:p-6 space-y-3.5">
+                <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                  RESPALDO Y TRAYECTORIA
+                </span>
+                <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                  Experiencia docente en <strong class="text-white">electrónica, programación, automatización y robótica</strong> (incluyendo <strong class="text-slate-100">UTN-INSPT</strong> y escuelas técnicas de referencia como <strong class="text-slate-100">Henry Ford</strong> y <strong class="text-slate-100">Roberto Rocca</strong>), formación en <strong class="text-slate-100">robótica industrial ABB (RobotStudio / IRC5)</strong> y dirección de contenidos educativos técnicos en <strong class="text-cyan-300">@ElectroLabEducativa</strong>.
+                </p>
+                <div class="flex flex-wrap gap-2 pt-1">
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-cyan-300">UTN / UTN-INSPT</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-sky-300">Escuelas Técnicas (Henry Ford &middot; Roberto Rocca)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-emerald-300">Robótica Industrial ABB (RobotStudio / IRC5)</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-amber-300">Normativa AEA 90364 &amp; LTspice</span>
+                  <span class="px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-[11px] font-mono text-slate-200">@ElectroLabEducativa</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Objetivos del Emprendimiento y Principios / Valores -->
+        <div id="objetivos-y-valores" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+          <!-- Objetivos del emprendimiento -->
+          <div class="bg-slate-900/85 border border-slate-800/90 hover:border-cyan-500/35 rounded-3xl p-7 sm:p-8 space-y-5 transition-colors">
+            <div class="space-y-1.5">
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-cyan-400">01 // PROPÓSITO INSTITUCIONAL</span>
+              <h2 class="font-heading font-extrabold text-white text-2xl">Objetivos del Emprendimiento</h2>
+            </div>
+            <ul class="space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Acortar la brecha entre la industria y el aula</strong> mediante proyectos aplicados, simulación electrónica, montaje e integración tecnológica real.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Acompañar a instituciones educativas y docentes</strong> con hardware estandarizado, Aula Virtual, secuencias didácticas progresivas, metodologías activas (<strong class="text-slate-100">STEM, ABP, Deeper Learning y Design Thinking</strong>) y evaluación formativa con rúbricas.</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <span class="mt-2 w-2 h-2 rounded-full bg-cyan-400 shrink-0"></span>
+                <span><strong class="text-white">Impulsar una formación técnica clara, práctica y medible</strong> que fortalezca la autonomía técnica y el criterio profesional en cada estudiante y técnico.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Principios y valores -->
+          <div class="bg-slate-900/85 border border-slate-800/90 hover:border-amber-500/35 rounded-3xl p-7 sm:p-8 space-y-5 transition-colors">
+            <div class="space-y-1.5">
+              <span class="text-xs font-mono font-bold uppercase tracking-widest text-amber-400">02 // IDENTIDAD Y PEDAGOGÍA</span>
+              <h2 class="font-heading font-extrabold text-white text-2xl">Principios y Valores</h2>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs sm:text-sm">
+              <div class="bg-slate-950/75 border border-slate-800/80 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                <h3 class="font-heading font-bold text-white text-sm sm:text-base">Pragmatismo y eficacia práctica</h3>
+                <p class="text-slate-400 leading-relaxed">
+                  El valor de una idea se mide por su aplicación concreta y su capacidad para resolver problemas reales.
+                </p>
+              </div>
+              <div class="bg-slate-950/75 border border-slate-800/80 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                <h3 class="font-heading font-bold text-white text-sm sm:text-base">Constructivismo activo</h3>
+                <p class="text-slate-400 leading-relaxed">
+                  Protagonismo del aprendizaje activo y significativo, construyendo criterio técnico desde la práctica real.
+                </p>
+              </div>
+              <div class="bg-slate-950/75 border border-slate-800/80 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                <h3 class="font-heading font-bold text-white text-sm sm:text-base">Progresión y mejora continua</h3>
+                <p class="text-slate-400 leading-relaxed">
+                  Progresión curricular, flexibilidad y actualización constante mediante reflexión y trabajo colaborativo.
+                </p>
+              </div>
+              <div class="bg-slate-950/75 border border-slate-800/80 rounded-2xl p-4 sm:p-5 space-y-1.5">
+                <h3 class="font-heading font-bold text-white text-sm sm:text-base">Ética y sentido de propósito</h3>
+                <p class="text-slate-400 leading-relaxed">
+                  Compromiso docente, rigor técnico y vocación de servicio en cada capacitación y recurso educativo.
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Accesos a Programas y Contacto -->
+        <div class="bg-slate-900/80 border border-slate-800 rounded-3xl p-6 sm:p-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-2xl">
+            <span class="text-[11px] font-mono font-bold uppercase tracking-widest text-cyan-400">PROGRAMAS DE FORMACIÓN</span>
+            <h2 class="text-xl sm:text-2xl font-heading font-extrabold text-white">
+              Conocé nuestras líneas de capacitación técnica y formación docente
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+              Explorá las propuestas para empresas, instituciones educativas y nuestra Academia Online con Aula Virtual.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3 shrink-0">
+            <a href="./capacitacion-b2b.html" class="inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-heading font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all">
+              <span>Capacitación B2B</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="./kits-institucionales.html" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-heading font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all">
+              <span>Capacitación Docente + Kits</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+            <a href="./academia.html" class="inline-flex items-center gap-2 bg-slate-950 hover:bg-slate-800 border border-slate-700 hover:border-cyan-400 text-slate-200 font-heading font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all">
+              <span>Academia Online</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-black text-slate-400 border-t border-slate-900 py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div class="space-y-4 md:col-span-2">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
+              <img src="./logo.jpg" alt="Logo ElectroLab Educativa" class="w-full h-full object-cover">
+            </div>
+            <span class="font-heading font-extrabold text-white text-lg">ElectroLab Educativa</span>
+          </div>
+          <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+            Capacitación técnica para empresas (B2B), capacitación docente en instituciones educativas con kits de laboratorio, academia online y recursos educativos de electrónica aplicada.
+          </p>
+          <div class="text-xs text-slate-500 font-mono">electrolabeducativa.com.ar · Argentina</div>
+          <div class="text-xs text-slate-400 font-mono flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:info@electrolabeducativa.com.ar" class="hover:text-cyan-400 transition-colors">info@electrolabeducativa.com.ar</a>
+          </div>
+          <div class="flex items-center gap-2.5 pt-1">
+            <a href="https://www.youtube.com/@ElectroLabEducativa" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-red-500/50 hover:bg-red-500/10 text-slate-400 hover:text-red-400 flex items-center justify-center transition-all" aria-label="Canal oficial de YouTube de ElectroLab Educativa" title="YouTube: @ElectroLabEducativa">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/profesordeelectronica/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-pink-500/50 hover:bg-pink-500/10 text-slate-400 hover:text-pink-400 flex items-center justify-center transition-all" aria-label="Perfil oficial de Instagram de ElectroLab Educativa" title="Instagram: @profesordeelectronica">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/ElectroLab.Educativa/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900/80 border border-slate-800 hover:border-blue-500/50 hover:bg-blue-500/10 text-slate-400 hover:text-blue-400 flex items-center justify-center transition-all" aria-label="Página oficial de Facebook de ElectroLab Educativa" title="Facebook: ElectroLab.Educativa">
+              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono font-bold text-white uppercase tracking-wider mb-4">Capacitaciones</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="./capacitacion-b2b.html" class="hover:text-cyan-400 transition-colors">Capacitación Técnica para Empresas (B2B)</a></li>
+            <li><a href="./kits-institucionales.html" class="hover:text-amber-400 transition-colors">Capacitación Docente + Kits de Laboratorio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono font-bold text-white uppercase tracking-wider mb-4">Sitio Principal</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="./index.html" class="hover:text-cyan-400 transition-colors">&larr; Volver a Inicio</a></li>
+            <li><a href="./direccion-y-trayectoria.html" class="text-cyan-400 font-semibold">Dirección y Trayectoria</a></li>
+            <li><a href="./academia.html" class="hover:text-cyan-400 transition-colors">Academia Online y Cursos</a></li>
+            <li><a href="./login.html" class="hover:text-cyan-400 transition-colors">Acceso Aula Virtual</a></li>
+            <li><a href="./index.html#contacto" class="hover:text-cyan-400 transition-colors">Formulario de Contacto</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-4">
+        <p>© 2026 ElectroLab Educativa. Todos los derechos reservados.</p>
+        <p class="font-mono text-[11px] text-slate-500">Dirección General: Daniel Esteban Barrio · Zona Norte &amp; Argentina.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= ASISTENTE FLOTANTE DE CONSULTA GUIADA ================= -->
+  <script src="./widget-consultas.js?v=1.3"></script>
+  <!-- Vercel Analytics -->
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
