@@ -916,6 +916,22 @@
         </div>
       `;
     }
+
+    // Sincronizar enlace de Aula Virtual en el menú móvil
+    const mobileAuthLink = document.getElementById('mobile-auth-link');
+    if (mobileAuthLink) {
+      if (user) {
+        mobileAuthLink.href = './aula.html';
+        mobileAuthLink.textContent = 'Mi Aula Virtual';
+      } else {
+        mobileAuthLink.href = './login.html';
+        mobileAuthLink.textContent = 'Acceso Alumnos / Aula Virtual';
+      }
+    }
+    const mobileAdminLink = document.getElementById('mobile-admin-link');
+    if (mobileAdminLink) {
+      mobileAdminLink.classList.toggle('hidden', !(user && user.role === 'admin'));
+    }
   }
 
   // Intentar refrescar la sesión si hay usuario en caché

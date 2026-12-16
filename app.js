@@ -2185,14 +2185,31 @@
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     if (mobileMenuBtn && mobileMenu) {
-      mobileMenuBtn.addEventListener('click', () => {
-        mobileMenu.classList.toggle('hidden');
+      const setMobileMenuOpen = (open) => {
+        mobileMenu.classList.toggle('hidden', !open);
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      };
+      mobileMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMobileMenuOpen(mobileMenu.classList.contains('hidden'));
+      });
+      mobileMenu.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setMobileMenuOpen(false));
+      });
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.classList.contains('hidden') && !mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+          setMobileMenuOpen(false);
+        }
       });
     }
 
     // Cerrar modales con ESC
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (mobileMenu && mobileMenuBtn && !mobileMenu.classList.contains('hidden')) {
+          mobileMenu.classList.add('hidden');
+          mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        }
         closeCartDrawer();
         closeSyllabus();
         closeDemoVideo();

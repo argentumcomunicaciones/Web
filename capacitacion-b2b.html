@@ -2,7 +2,7 @@
 <html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Capacitación Técnica para Empresas (B2B) | ElectroLab Educativa</title>
   <meta name="description" content="Capacitación técnica híbrida llave en mano para empresas, parques industriales de Escobar, Pilar y Campana, gremios y equipos de mantenimiento. Normativa AEA 90364, instrumentación, electrónica industrial y LTspice.">
 
@@ -36,24 +36,24 @@
   </script>
 
   <!-- Google Fonts & Custom CSS -->
-  <link rel="stylesheet" href="./styles.css?v=4.5">
+  <link rel="stylesheet" href="./styles.css?v=4.6">
   <link rel="stylesheet" href="./widget-consultas.css?v=1.1">
 </head>
 <body class="bg-[#060913] text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex flex-col circuit-grid-bg">
 
   <!-- ================= HEADER & NAVIGATION ================= -->
-  <header class="sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-xl border-b border-slate-800/80">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex items-center justify-between h-20 gap-4">
+  <header class="site-header sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="site-header-inner max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="site-header-row flex items-center justify-between h-20 gap-2 sm:gap-4">
 
         <!-- Logo -->
-        <a href="./index.html" class="flex items-center gap-3 group shrink-0">
-          <div class="w-11 h-11 rounded-xl bg-slate-900 border border-slate-700/80 p-0.5 overflow-hidden group-hover:border-cyan-400 transition-all shadow-md group-hover:shadow-[0_0_15px_rgba(6,182,212,0.4)]">
+        <a href="./index.html" class="site-brand flex items-center gap-2.5 sm:gap-3 group min-w-0">
+          <div class="site-brand-icon w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-slate-900 border border-slate-700/80 p-0.5 overflow-hidden shrink-0 group-hover:border-cyan-400 transition-all shadow-md group-hover:shadow-[0_0_15px_rgba(6,182,212,0.4)]">
             <img src="./logo.jpg" alt="ElectroLab Educativa" class="w-full h-full object-cover rounded-lg">
           </div>
-          <div class="flex flex-col justify-center select-none">
-            <span class="font-heading font-extrabold text-lg text-white tracking-tight leading-none group-hover:text-cyan-400 transition-colors">ElectroLab</span>
-            <span class="font-heading font-extrabold text-sm text-cyan-400 tracking-tight leading-none mt-1">Educativa</span>
+          <div class="flex flex-col justify-center select-none min-w-0">
+            <span class="site-brand-title font-heading font-extrabold text-base sm:text-lg text-white tracking-tight leading-none group-hover:text-cyan-400 transition-colors">ElectroLab</span>
+            <span class="site-brand-sub font-heading font-extrabold text-xs sm:text-sm text-cyan-400 tracking-tight leading-none mt-1">Educativa</span>
           </div>
         </a>
 
@@ -67,16 +67,16 @@
         </nav>
 
         <!-- Actions -->
-        <div class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-          <a href="./index.html#soluciones" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700/80 hover:border-cyan-400 bg-slate-900/70 text-xs font-bold text-slate-200 hover:text-cyan-300 transition-all">
+        <div class="site-header-actions flex items-center gap-2 sm:gap-3 shrink-0">
+          <a href="./index.html#soluciones" class="inline-flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl border border-slate-700/80 hover:border-cyan-400 bg-slate-900/70 text-[11px] sm:text-xs font-bold text-slate-200 hover:text-cyan-300 transition-all whitespace-nowrap">
             <span aria-hidden="true">&larr;</span>
-            <span>Volver a Inicio</span>
+            <span class="hidden sm:inline">Volver a </span><span>Inicio</span>
           </a>
           <a href="https://wa.me/5491123065347?text=Hola%20Daniel%2C%20me%20interesa%20una%20propuesta%20de%20Capacitaci%C3%B3n%20T%C3%A9cnica%20B2B%20para%20nuestra%20empresa..." target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-heading font-bold text-xs px-4 py-2.5 rounded-xl transition-all shadow-md hover:shadow-[0_0_18px_rgba(6,182,212,0.4)]">
             <span>Pedir Propuesta</span>
           </a>
-          <button type="button" onclick="document.getElementById('srv-mobile-menu').classList.toggle('hidden')" aria-label="Abrir menú de servicios" class="xl:hidden p-2 text-slate-400 hover:text-white rounded-xl hover:bg-slate-800 transition-colors">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <button id="srv-mobile-menu-btn" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="srv-mobile-menu" class="site-menu-toggle xl:hidden w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-300 hover:text-white rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
           </button>
         </div>
 
@@ -84,14 +84,17 @@
     </div>
 
     <!-- Mobile Services Drawer -->
-    <div id="srv-mobile-menu" class="hidden xl:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-4 py-5 space-y-3 text-sm">
-      <a href="./capacitacion-b2b.html" class="block font-bold text-cyan-400">01 · Capacitación Técnica para Empresas (B2B)</a>
-      <a href="./kits-institucionales.html" class="block font-semibold text-slate-300 hover:text-amber-400">02 · Capacitación Docente + Kits de Laboratorio</a>
-      <div class="pt-3 border-t border-slate-800 space-y-2.5">
-        <a href="./direccion-y-trayectoria.html" class="block font-semibold text-slate-300 hover:text-cyan-400">Dirección General y Trayectoria</a>
-        <a href="./academia.html" class="block font-semibold text-cyan-300 hover:text-cyan-200">Academia (Cursos y 48 Guías)</a>
-        <a href="./asesoria.html" class="block font-semibold text-emerald-300 hover:text-emerald-200">Asesoría 1 a 1</a>
-        <a href="./index.html#soluciones" class="block font-semibold text-slate-400 hover:text-white">&larr; Volver a Soluciones</a>
+    <div id="srv-mobile-menu" class="hidden xl:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-4 py-4 space-y-1.5 text-sm max-h-[calc(100vh-5rem)] overflow-y-auto">
+      <a href="./index.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Inicio</a>
+      <a href="./academia.html#cursos" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Cursos</a>
+      <a href="./academia.html#biblioteca" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Guías Técnicas</a>
+      <a href="./capacitacion-b2b.html" class="block py-2 px-3 rounded-xl font-bold text-cyan-400 bg-cyan-500/10">Capacitación B2B</a>
+      <a href="./kits-institucionales.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-amber-300 hover:bg-slate-900/70">Kits Institucionales</a>
+      <a href="./asesoria.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-emerald-300 hover:bg-slate-900/70">Asesoría 1 a 1</a>
+      <a href="./direccion-y-trayectoria.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Trayectoria</a>
+      <a href="./index.html#contacto" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Contacto</a>
+      <div class="pt-2.5 mt-2 border-t border-slate-800">
+        <a href="./login.html" class="block text-center py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-xs font-bold text-cyan-300">Acceso Alumnos / Aula Virtual</a>
       </div>
     </div>
   </header>
@@ -476,6 +479,7 @@
 
   <!-- ================= ASISTENTE FLOTANTE DE CONSULTA GUIADA ================= -->
 
+  <script src="./mobile-nav.js?v=1.0"></script>
   <script src="./widget-consultas.js?v=1.3"></script>
   <!-- Vercel Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
