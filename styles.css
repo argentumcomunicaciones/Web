@@ -358,20 +358,20 @@ code, pre, .font-mono {
   }
 
   .site-brand {
-    gap: 8px !important;
-    flex-shrink: 1 !important;
+    gap: 6px !important;
+    flex-shrink: 0 !important;
     min-width: 0;
   }
 
   .site-brand-icon {
-    width: 36px !important;
-    height: 36px !important;
+    width: 30px !important;
+    height: 30px !important;
     border-radius: 10px !important;
     flex-shrink: 0;
   }
 
   .site-brand-title {
-    font-size: 15px !important;
+    font-size: 13px !important;
     line-height: 1.05 !important;
   }
 
