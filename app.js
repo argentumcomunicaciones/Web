@@ -41,14 +41,18 @@
         label: 'Pagar con Mercado Pago ($45.000 ARS)'
       },
       gumroad: {
+        curso1Vivo: 'https://electrolabeducativa.gumroad.com/l/vxgkk?wanted=true',
         curso1: 'https://electrolabeducativa.gumroad.com/l/hkrqipz/LANZAMIENTO40',
         curso2: 'https://electrolabeducativa.gumroad.com/l/ewrowc/LANZAMIENTO40',
+        masterpack: 'https://electrolabeducativa.gumroad.com/l/mnqyqj',
         asesoria: 'https://electrolabeducativa.gumroad.com/l/soknil',
         label: 'Pagar en Gumroad — Tarjeta / PayPal (US$ 30)'
       },
       paypal: {
+        curso1Vivo: 'https://electrolabeducativa.gumroad.com/l/vxgkk?wanted=true',
         curso1: 'https://electrolabeducativa.gumroad.com/l/hkrqipz/LANZAMIENTO40',
         curso2: 'https://electrolabeducativa.gumroad.com/l/ewrowc/LANZAMIENTO40',
+        masterpack: 'https://electrolabeducativa.gumroad.com/l/mnqyqj',
         label: 'Pagar en Gumroad — Tarjeta / PayPal (US$ 30)'
       }
     }
@@ -201,7 +205,32 @@
 
   window.examenCurso2 = examenCurso2;
 
-  // Base de datos de los 5 Cursos Oficiales y Recursos
+  // Prioridad 1: Cursos Intensivos en Vivo (Sincrónicos)
+  const LIVE_COURSES = [
+    {
+      id: 'curso-1-vivo',
+      syllabusId: 'curso-1',
+      status: 'disponible',
+      title: 'Curso Intensivo en Vivo — Curso 1: Introducción a la Electrónica y Análisis de Circuitos',
+      subtitle: 'Misma secuencia temática que el Curso 1, 100% en vivo con resolución de dudas en clase y seguimiento docente.',
+      tag: 'EN VIVO · SINCRÓNICO',
+      duration: '11 clases',
+      schedule: 'Lunes 4 de enero – 19:00 hs (ARG) / 16:00 hs (MEX)',
+      includes: 'Acceso al aula virtual + acompañamiento',
+      image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80',
+      priceARS: 60000,
+      priceUSD: 40,
+      linkUSD: 'https://electrolabeducativa.gumroad.com/l/vxgkk?wanted=true',
+      highlights: [
+        '11 clases 100% en vivo por videoconferencia siguiendo la secuencia oficial del Curso 1',
+        'Ley de Ohm, Kirchhoff, Thévenin, Norton, capacitores, transitorios RC, CA y resonancia RLC',
+        'Acceso permanente al Aula Virtual, grabaciones de soporte y simulaciones en LTspice',
+        'Acompañamiento técnico y revisión práctica en vivo junto al equipo docente'
+      ]
+    }
+  ];
+
+  // Base de datos de los 5 Cursos Asincrónicos (Clases Grabadas)
   const COURSES = [
     {
       id: 'curso-1',
@@ -209,16 +238,14 @@
       status: 'disponible',
       title: 'Curso 1: Introducción a la Electrónica, Análisis de Circuitos en Corriente Continua (CC)',
       subtitle: 'Ley de Ohm, leyes de Kirchhoff, circuitos mixtos, Thévenin, Norton, capacitores, transitorios RC, fundamentos de CA, resonancia RLC e impedancia compleja.',
-      tag: '⭐ CURSO 1 · BASE & CIRCUITOS CC/CA',
+      tag: 'CURSO 1 · CLASES GRABADAS',
       level: 'Principiante a Intermedio',
-      duration: '11 Lecciones / Guías · +25 Horas de video HD',
+      duration: '11 Clases Grabadas · +25 Horas HD',
       projectsCount: '11 Clases Prácticas',
       image: 'https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?auto=format&fit=crop&w=800&q=80',
       badgeColor: 'blue',
       priceARS: 45000,
-      origARS: 75000,
       priceUSD: 30,
-      origUSD: 50,
       linkUSD: 'https://electrolabeducativa.gumroad.com/l/hkrqipz/LANZAMIENTO40',
       driveFolder: 'https://drive.google.com/drive/folders/1rXuc5CcPYwX8eChWINgNXDo7Sl7a0It8?usp=drive_link',
       recursosUrl: 'https://drive.google.com/drive/folders/1rXuc5CcPYwX8eChWINgNXDo7Sl7a0It8?usp=drive_link',
@@ -346,16 +373,14 @@
       status: 'disponible',
       title: 'Curso 2: Diodos, Fuentes Lineales Reguladas y Fuentes Conmutadas (DC-DC)',
       subtitle: 'Diseño, dimensionamiento y simulación en LTspice de fuentes de alimentación: diodos, zener, transformadores, rectificación, fuentes simétricas y convertidores DC-DC.',
-      tag: '⚡ CURSO 2 · DIODOS & FUENTES LINEALES/CONMUTADAS',
+      tag: 'CURSO 2 · CLASES GRABADAS',
       level: 'Principiante a Intermedio',
-      duration: '10 Clases · +20 Horas de video HD',
+      duration: '10 Clases Grabadas · +20 Horas HD',
       projectsCount: '10 Clases Prácticas',
       image: 'https://images.unsplash.com/photo-1583199873815-b58ce30591ea?auto=format&fit=crop&w=800&q=80',
       badgeColor: 'blue',
       priceARS: 45000,
-      origARS: 75000,
       priceUSD: 30,
-      origUSD: 50,
       linkUSD: 'https://electrolabeducativa.gumroad.com/l/ewrowc/LANZAMIENTO40',
       driveFolder: 'https://drive.google.com/drive/folders/1g0FJAD-2iifE4DgZ789MvjOsHHfYQMVa?usp=sharing',
       recursosUrl: 'https://drive.google.com/drive/folders/1g0FJAD-2iifE4DgZ789MvjOsHHfYQMVa?usp=sharing',
@@ -502,16 +527,14 @@
       status: 'proximamente',
       title: 'Curso 3: Amplificación con Transistores y Electrónica de Potencia',
       subtitle: 'Estructuras BJT NPN/PNP, polarización en CC, excursión simétrica, pequeña señal, respuesta en frecuencia, JFET/MOSFET y fuentes conmutadas.',
-      tag: '⚡ CURSO 3 · POTENCIA & BJT/FET',
+      tag: 'CURSO 3 · CLASES GRABADAS',
       level: 'Intermedio a Avanzado',
-      duration: '12 Clases · +28 Horas de video HD',
+      duration: '12 Clases Grabadas · +28 Horas HD',
       projectsCount: '12 Clases Prácticas',
       image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
       badgeColor: 'cyan',
-      priceARS: 75000,
-      origARS: 100000,
-      priceUSD: 50,
-      origUSD: 70,
+      priceARS: 45000,
+      priceUSD: 30,
       driveFolder: 'https://drive.google.com/drive/folders/1g0FJAD-2iifE4DgZ789MvjOsHHfYQMVa?usp=drive_link',
       youtubePreview: 'https://www.youtube.com/embed/videoseries?list=PLdmC3bfdJGAk',
       features: [
@@ -570,16 +593,14 @@
       status: 'proximamente',
       title: 'Curso 4: Amplificadores Operacionales y Filtros Analógicos',
       subtitle: 'Etapas diferenciales, Op-Amps lineales y no lineales, Schmitt Triggers, temporizador 555, instrumentación, conversores ADC/DAC y filtros activos de orden superior.',
-      tag: '🎛️ CURSO 4 · OP-AMPS & FILTROS',
+      tag: 'CURSO 4 · CLASES GRABADAS',
       level: 'Intermedio a Avanzado',
-      duration: '19 Clases · +40 Horas de video HD',
+      duration: '19 Clases Grabadas · +40 Horas HD',
       projectsCount: '19 Clases Prácticas',
       image: 'https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80',
       badgeColor: 'emerald',
-      priceARS: 75000,
-      origARS: 100000,
-      priceUSD: 50,
-      origUSD: 70,
+      priceARS: 45000,
+      priceUSD: 30,
       driveFolder: 'https://drive.google.com/drive/folders/18vYXavKUw_ge42v26zVGgFxHzGsSWV5J?usp=drive_link',
       youtubePreview: 'https://www.youtube.com/embed/videoseries?list=PLZRAKzDxXlAI',
       features: [
@@ -650,16 +671,14 @@
       status: 'proximamente',
       title: 'Curso 5: Microcontroladores, Sensores y Adquisición de Datos',
       subtitle: 'Programación estructurada en C/C++, lógica no bloqueante con millis, multiplexación de 7 segmentos, lecturas analógicas ADC, termostatos y telemetría en tiempo real.',
-      tag: '🤖 CURSO 5 · FIRMWARE & SENSORES',
+      tag: 'CURSO 5 · CLASES GRABADAS',
       level: 'Todos los niveles',
-      duration: '10 Clases · +25 Horas de video HD',
+      duration: '10 Clases Grabadas · +25 Horas HD',
       projectsCount: '10 Clases Prácticas',
       image: 'https://images.unsplash.com/photo-1553406830-ef2513450d76?auto=format&fit=crop&w=800&q=80',
       badgeColor: 'purple',
-      priceARS: 75000,
-      origARS: 100000,
-      priceUSD: 50,
-      origUSD: 70,
+      priceARS: 45000,
+      priceUSD: 30,
       driveFolder: 'https://drive.google.com/drive/folders/1Ria3iinViGHPSRa1VlQIypBTQRrf-IAX?usp=drive_link',
       youtubePreview: 'https://www.youtube.com/embed/videoseries?list=PLdmC3bfdJGAk',
       features: [
@@ -707,55 +726,20 @@
     }
   ];
 
-  // Catálogo de Productos Digitales (Biblioteca Técnica y Apuntes Teóricos)
+  // Catálogo Prioridad 3: MasterPack (Solo material de lectura en PDF — Sin acceso al aula virtual)
   const DIGITAL_GUIDES = [
     {
       id: 'master-pack-48',
-      title: 'MASTER PACK: El camino del diseñador (48 Guides)',
-      mpTitle: 'Megapack Guías PDF',
+      title: 'MasterPack: El camino del diseñador (48 Guías PDF + Archivos .asc)',
+      mpTitle: 'MasterPack 48 Guías PDF (Solo lectura)',
       redirectType: 'guia-megapack',
-      subtitle: 'Colección integral (Niveles 1, 2 y 3) + Laboratorio virtual con archivos .asc para LTspice.',
-      priceARS: 75000,
-      priceUSD: 50,
+      subtitle: 'Colección integral de 48 guías técnicas en PDF + archivos .asc para LTspice. Solo material de lectura en PDF — Sin acceso al aula virtual.',
+      image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80',
+      priceARS: 30000,
+      priceUSD: 20,
       linkARS: 'https://mpago.la/2kmrdT1',
       linkUSD: 'https://electrolabeducativa.gumroad.com/l/mnqyqj',
       featured: true
-    },
-    {
-      id: 'pack-nivel-1',
-      title: 'Nivel 1: Electrónica Básica y Fuentes de Alimentación (16 Guías PDF)',
-      mpTitle: 'Guías PDF - Curso 1',
-      redirectType: 'guia-c1',
-      subtitle: 'Diodos, rectificación, filtrado capacitivo y fuentes lineales reguladas.',
-      priceARS: 30000,
-      priceUSD: 20,
-      linkARS: 'https://mpago.la/2kKHD12',
-      linkUSD: 'https://electrolabeducativa.gumroad.com/l/tvmmv',
-      featured: false
-    },
-    {
-      id: 'pack-nivel-2',
-      title: 'Nivel 2: Transistores y Fuentes Conmutadas SMPS (12 Guías PDF)',
-      mpTitle: 'Guías PDF - Curso 2',
-      redirectType: 'guia-c2',
-      subtitle: 'BJT, MOSFET en conmutación/amplificación y diseño de fuentes conmutadas SMPS.',
-      priceARS: 30000,
-      priceUSD: 20,
-      linkARS: 'https://mpago.la/2kKHD12',
-      linkUSD: 'https://electrolabeducativa.gumroad.com/l/ypukcl',
-      featured: false
-    },
-    {
-      id: 'pack-nivel-3',
-      title: 'Nivel 3: Operacionales y Filtros de Orden Superior (20 Guías PDF)',
-      mpTitle: 'Guías PDF - Curso 3',
-      redirectType: 'guia-c3',
-      subtitle: 'Configuraciones lineales y no lineales, filtros activos Butterworth y Chebyshev.',
-      priceARS: 30000,
-      priceUSD: 20,
-      linkARS: 'https://mpago.la/2kKHD12',
-      linkUSD: 'https://electrolabeducativa.gumroad.com/l/rpbzf',
-      featured: false
     }
   ];
 
@@ -764,17 +748,56 @@
   const MP_ASESORIA_URL = "https://mpago.la/1RfpyP1";
   const GUMROAD_ASESORIA_URL = "https://electrolabeducativa.gumroad.com/l/soknil";
 
-  // Cursos Oficiales en Gumroad (Checkout Internacional USD con 40% OFF Lanzamiento)
+  // Cursos Oficiales en Gumroad (Checkout Internacional USD fijo por modalidad)
+  const GUMROAD_CURSO_1_VIVO_URL = "https://electrolabeducativa.gumroad.com/l/vxgkk?wanted=true";
+  const GUMROAD_CURSO_1_VIVO_CLASSROOM_URL = "https://electrolabeducativa.gumroad.com/l/vxgkk/CLASSROOM30?wanted=true";
   const GUMROAD_CURSO_1_URL = "https://electrolabeducativa.gumroad.com/l/hkrqipz/LANZAMIENTO40";
   const GUMROAD_CURSO_2_URL = "https://electrolabeducativa.gumroad.com/l/ewrowc/LANZAMIENTO40";
+  const GUMROAD_MASTERPACK_URL = "https://electrolabeducativa.gumroad.com/l/mnqyqj";
 
   // Estado global de la aplicación
   let state = {
     currency: localStorage.getItem('electrolab_currency') || CONFIG.defaultCurrency,
     cart: JSON.parse(localStorage.getItem('electrolab_cart') || '[]'),
-    activeFilter: 'all'
+    activeFilter: 'all',
+    liveCoupon: ''
   };
   try { localStorage.removeItem('electrolab_coupon'); } catch (e) {}
+
+  function isClassroomCouponActive() {
+    return state.liveCoupon === 'CLASSROOM30';
+  }
+
+  function getLiveCourseGumroadUrl() {
+    return isClassroomCouponActive() ? GUMROAD_CURSO_1_VIVO_CLASSROOM_URL : GUMROAD_CURSO_1_VIVO_URL;
+  }
+
+  function applyLiveCoupon(rawCode, reopenModal = false) {
+    const normalized = typeof rawCode === 'string' ? rawCode.trim().toUpperCase() : '';
+    if (normalized === 'CLASSROOM30') {
+      state.liveCoupon = 'CLASSROOM30';
+      try { sessionStorage.setItem('electrolab_live_coupon', 'CLASSROOM30'); } catch (e) {}
+      renderLiveCourses();
+      updateCartUI();
+      renderCartCheckoutAction();
+      showToast('Cupón CLASSROOM30 aplicado correctamente.', 'success');
+      if (reopenModal === 'live') openLiveEnrollModal();
+      else if (reopenModal === 'payment') openPaymentModal();
+      return true;
+    }
+    showToast('Código no válido o sin beneficio vigente.', 'error');
+    return false;
+  }
+
+  function clearLiveCoupon(reopenModal = false) {
+    state.liveCoupon = '';
+    try { sessionStorage.removeItem('electrolab_live_coupon'); } catch (e) {}
+    renderLiveCourses();
+    updateCartUI();
+    renderCartCheckoutAction();
+    if (reopenModal === 'live') openLiveEnrollModal();
+    else if (reopenModal === 'payment') openPaymentModal();
+  }
 
   // Guardar en Storage
   function saveState() {
@@ -791,18 +814,31 @@
     }
   }
 
+  function findCatalogItem(id) {
+    return LIVE_COURSES.find(c => c.id === id)
+      || COURSES.find(c => c.id === id)
+      || DIGITAL_GUIDES.find(g => g.id === id)
+      || null;
+  }
+
+  function isPurchasableItem(item) {
+    if (!item) return false;
+    if (item.id === 'curso-1-vivo' || item.id === 'master-pack-48') return true;
+    return item.status === 'disponible' || item.status === 'activo' || item.id === 'curso-1' || item.id === 'curso-2';
+  }
+
   function getCoursePrice(course, currency = state.currency) {
+    if (!course) return 0;
+    if (course.id === 'curso-1-vivo' && isClassroomCouponActive()) {
+      return currency === 'ARS' ? 42000 : 28;
+    }
     return currency === 'ARS' ? course.priceARS : course.priceUSD;
   }
 
-  function getCourseOrigPrice(course, currency = state.currency) {
-    return currency === 'ARS' ? course.origARS : course.origUSD;
-  }
-
-  // Cálculo en tiempo real de subtotales y total (con oferta de apertura 40% OFF en Cursos 1 y 2)
+  // Cálculo en tiempo real de subtotales y total
   function calculateCartTotals(currency = state.currency) {
-    const cartCourses = [...new Set(state.cart)].map(id => COURSES.find(c => c.id === id)).filter(Boolean);
-    const count = cartCourses.length;
+    const cartItems = [...new Set(state.cart)].map(id => findCatalogItem(id)).filter(Boolean);
+    const count = cartItems.length;
 
     if (count === 0) {
       return {
@@ -817,18 +853,15 @@
       };
     }
 
-    // Cálculo unitario dinámico basado en cada curso del catálogo
-    const subtotal = cartCourses.reduce((sum, c) => sum + getCoursePrice(c, currency), 0);
-    const origSubtotal = cartCourses.reduce((sum, c) => sum + getCourseOrigPrice(c, currency), 0);
-    const saving = Math.max(0, origSubtotal - subtotal);
+    const subtotal = cartItems.reduce((sum, item) => sum + getCoursePrice(item, currency), 0);
 
     return {
       count,
       subtotal,
-      volumeDiscount: saving,
-      discountPct: 40,
-      badge: '40% OFF APERTURA',
-      saving,
+      volumeDiscount: 0,
+      discountPct: 0,
+      badge: '',
+      saving: 0,
       total: subtotal,
       currency
     };
@@ -837,12 +870,23 @@
   // Inicializar UI
   function initApp() {
     try { localStorage.removeItem('electrolab_coupon'); } catch (e) {}
-    // Mantener en carrito únicamente cursos habilitados para compra inmediata
-    state.cart = (state.cart || []).filter(id => {
-      const c = COURSES.find(course => course.id === id);
-      return c && (c.status === 'disponible' || c.status === 'activo' || c.id === 'curso-1' || c.id === 'curso-2');
-    });
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlCoupon = (urlParams.get('cupon') || urlParams.get('coupon') || '').trim().toUpperCase();
+      if (urlCoupon === 'CLASSROOM30') {
+        state.liveCoupon = 'CLASSROOM30';
+        sessionStorage.setItem('electrolab_live_coupon', 'CLASSROOM30');
+      } else {
+        const storedCoupon = (sessionStorage.getItem('electrolab_live_coupon') || '').trim().toUpperCase();
+        if (storedCoupon === 'CLASSROOM30') {
+          state.liveCoupon = 'CLASSROOM30';
+        }
+      }
+    } catch (e) {}
+    // Mantener en carrito únicamente productos habilitados para compra inmediata
+    state.cart = (state.cart || []).filter(id => isPurchasableItem(findCatalogItem(id)));
     saveState();
+    renderLiveCourses();
     renderCourses();
     updateCatalogBanner();
     renderDigitalGuides();
@@ -920,21 +964,145 @@
 
     // 3. Texto descriptivo asegurado
     if (descEl) {
-      descEl.innerHTML = `Inversión de apertura (40% OFF primeros 10 cupos): <span class="text-slate-500 line-through mr-1.5 font-mono">$75.000 ARS / 50 USD</span> <strong class="text-emerald-400 font-mono text-sm sm:text-base">$45.000 ARS / 30 USD</strong> por curso. Incluye acceso completo al aula virtual, clases en video HD, esquemas y recursos en Google Drive.`;
+      descEl.innerHTML = `Modalidad asincrónica con clases grabadas a tu ritmo: <strong class="text-emerald-400 font-mono text-sm sm:text-base">$45.000 ARS / US$ 30</strong> por curso (pago único). Incluye acceso al aula virtual, clases en video HD, esquemas y recursos en Google Drive.`;
     }
 
     const priceArsEl = document.getElementById('catalog-banner-price-ars');
     if (priceArsEl) {
-      priceArsEl.innerHTML = `<span class="text-xs text-slate-500 line-through block font-normal">$ 75.000</span>$ 45.000 ARS`;
+      priceArsEl.innerHTML = `$ 45.000 ARS`;
     }
 
     const priceUsdEl = document.getElementById('catalog-banner-price-usd');
     if (priceUsdEl) {
-      priceUsdEl.innerHTML = `<span class="text-[10px] text-slate-500 line-through mr-1 font-normal">50 USD</span>30 USD`;
+      priceUsdEl.innerHTML = `US$ 30`;
     }
   }
 
-  // Renderizar cursos en la grilla
+  // Prioridad 1: Renderizar Cursos Intensivos en Vivo (Sincrónicos)
+  function renderLiveCourses() {
+    const container = document.getElementById('live-courses-container');
+    if (!container) return;
+
+    const isArs = state.currency === 'ARS';
+
+    container.innerHTML = LIVE_COURSES.map(course => {
+      const currentARS = getCoursePrice(course, 'ARS');
+      const currentUSD = getCoursePrice(course, 'USD');
+      const couponActive = isClassroomCouponActive();
+      const inCart = state.cart.includes(course.id);
+      const priceText = isArs ? `$ ${currentARS.toLocaleString('es-AR')} ARS` : `US$ ${currentUSD}`;
+      const payBtnText = isArs ? `Inscribirme (Mercado Pago — $ ${currentARS.toLocaleString('es-AR')} ARS)` : `Inscribirme en Gumroad (US$ ${currentUSD})`;
+      const liveGumroadUrl = getLiveCourseGumroadUrl();
+
+      return `
+        <article class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/35 rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-emerald-500/60 shadow-[0_0_35px_rgba(16,185,129,0.18)] overflow-hidden">
+          <div class="absolute -right-16 -top-16 w-72 h-72 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+          <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="flex flex-wrap items-center gap-2.5">
+                <span class="inline-flex items-center gap-1.5 bg-emerald-500 text-slate-950 font-black text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+                  <span class="w-2 h-2 rounded-full bg-red-600 animate-pulse"></span>
+                  <span>100% EN VIVO · SINCRÓNICO</span>
+                </span>
+                <span class="text-xs font-mono text-cyan-300 bg-cyan-950/80 border border-cyan-700/60 px-3 py-1 rounded-full font-bold">
+                  ${course.duration.toUpperCase()}
+                </span>
+              </div>
+
+              <h3 class="text-2xl sm:text-3xl font-heading font-black text-white leading-tight">
+                ${course.title}
+              </h3>
+
+              <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                ${course.subtitle}
+              </p>
+
+              <!-- Ficha clave de Cursada en Vivo -->
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-slate-800">
+                  <span class="text-[10px] font-mono uppercase text-slate-400 block mb-0.5">Duración</span>
+                  <span class="text-sm font-bold text-white">${course.duration}</span>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/80 border border-emerald-500/30 sm:col-span-2">
+                  <span class="text-[10px] font-mono uppercase text-emerald-400 block mb-0.5">Inicio y Horario</span>
+                  <span class="text-xs sm:text-sm font-bold text-white">${course.schedule}</span>
+                </div>
+              </div>
+
+              <div class="p-3.5 rounded-xl bg-cyan-950/35 border border-cyan-500/30 flex items-center gap-2.5 text-xs sm:text-sm text-cyan-200 font-semibold">
+                <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span>Incluye: <strong class="text-white">${course.includes}</strong></span>
+              </div>
+
+              <ul class="space-y-2 pt-2 text-xs sm:text-sm text-slate-300">
+                ${course.highlights.map(item => `
+                  <li class="flex items-start gap-2">
+                    <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                    <span>${item}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-center items-center lg:items-end">
+              <div class="w-full max-w-sm bg-slate-950/90 border border-emerald-500/40 rounded-2xl p-6 text-center space-y-4 shadow-xl">
+                <div>
+                  <span class="text-xs uppercase font-mono tracking-wider text-slate-400 block mb-1">Valor del Curso Intensivo (Pago Único)</span>
+                  ${couponActive ? `
+                    <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/40 px-2.5 py-0.5 rounded-full mb-1.5">
+                      Cupón CLASSROOM30 activo
+                    </span>
+                  ` : ''}
+                  <span class="text-3xl sm:text-4xl font-heading font-black text-white block">
+                    ${priceText}
+                  </span>
+                  <span class="text-xs text-emerald-400 font-mono block mt-1">${course.includes}</span>
+                </div>
+
+                ${isArs ? `
+                  <button type="button" onclick="window.ElectroLab.openLiveEnrollModal()" class="btn-mercadopago w-full py-3.5 px-5 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span>${payBtnText}</span>
+                  </button>
+                ` : `
+                  <a href="${liveGumroadUrl}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full py-3.5 px-5 rounded-xl font-bold text-xs sm:text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span>${payBtnText}</span>
+                  </a>
+                `}
+
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" onclick="window.ElectroLab.openSyllabus('${course.id}')" class="px-3 py-2.5 rounded-xl border border-slate-700 hover:border-slate-500 text-xs font-semibold text-slate-200 hover:text-white bg-slate-900 transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>Ver Temario</span>
+                  </button>
+                  <button type="button" onclick="window.ElectroLab.toggleCart('${course.id}')" class="px-3 py-2.5 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                    inCart
+                      ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                      : 'bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40'
+                  }">
+                    <span>${inCart ? '✓ En el Carrito' : '+ Carrito'}</span>
+                  </button>
+                </div>
+
+                ${!couponActive ? `
+                  <button type="button" onclick="window.ElectroLab.openLiveEnrollModal()" class="text-[11px] font-mono text-cyan-400 hover:text-cyan-300 underline underline-offset-2 transition-colors cursor-pointer">
+                    ¿Tenés un código de inscripción?
+                  </button>
+                ` : ''}
+
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                  Al acreditarse el pago recibís confirmación del cupo y acceso al Aula Virtual.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }).join('');
+  }
+
+  // Renderizar cursos asincrónicos (clases grabadas) en la grilla
   function renderCourses() {
     const container = document.getElementById('courses-grid');
     if (!container) return;
@@ -946,9 +1114,7 @@
 
     container.innerHTML = filtered.map(course => {
       const price = getCoursePrice(course);
-      const origPrice = getCourseOrigPrice(course);
       const inCart = state.cart.includes(course.id);
-      const discountPercent = Math.round(((origPrice - price) / origPrice) * 100);
 
       const isAvailable = (course.status === 'disponible' || course.status === 'activo' || course.id === 'curso-1' || course.id === 'curso-2');
       const isComingSoon = !isAvailable;
@@ -961,11 +1127,11 @@
           ${isComingSoon ? `
             <!-- Banda / Ribbon superior amarilla PRÓXIMAMENTE -->
             <div class="bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 font-black text-xs uppercase tracking-widest py-1.5 px-4 text-center shadow-md flex items-center justify-center gap-2">
-              <span>⏳ PRÓXIMAMENTE</span>
+              <span>⏳ PRÓXIMAMENTE · CLASES GRABADAS</span>
             </div>
           ` : `
             <div class="bg-gradient-to-r from-cyan-500 via-emerald-400 to-cyan-500 text-slate-950 font-black text-xs uppercase tracking-wider py-1 px-4 text-center">
-              ✓ INSCRIPCIÓN INMEDIATA HABILITADA
+              🎬 CLASES GRABADAS · ACCESO AL AULA VIRTUAL
             </div>
           `}
 
@@ -1028,13 +1194,10 @@
           <div class="p-6 pt-0 border-t border-slate-800/80 bg-slate-950/40 mt-auto">
             <div class="flex items-baseline justify-between py-4">
               <div>
-                <span class="text-xs text-slate-400 uppercase font-semibold block">Inversión única</span>
+                <span class="text-xs text-slate-400 uppercase font-semibold block">Inversión única · Grabado</span>
                 <div class="flex items-baseline gap-2">
                   <span class="text-2xl sm:text-3xl font-heading font-black text-white">
                     ${formatMoney(price)}
-                  </span>
-                  <span class="text-sm text-slate-500 line-through">
-                    ${formatMoney(origPrice)}
                   </span>
                 </div>
               </div>
@@ -1044,7 +1207,7 @@
                 </span>
               ` : `
                 <span class="text-[11px] font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded">
-                  Acceso Inmediato
+                  Aula Virtual
                 </span>
               `}
             </div>
@@ -1081,11 +1244,11 @@
 
             ${course.id === 'curso-1' ? `
               <div class="mt-2.5">
-                <a href="./aula.html?curso=curso-1&leccion=1&demo=1" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-950/80 via-slate-900 to-cyan-950/80 hover:from-cyan-900/90 hover:to-slate-900 border border-cyan-500/50 hover:border-cyan-400 text-cyan-300 hover:text-white font-heading font-extrabold text-xs transition-all flex items-center justify-center gap-2 shadow-sm group/demo">
+                <button type="button" onclick="window.ElectroLab.openDemoAccess(event)" class="w-full py-2.5 px-3 rounded-xl bg-gradient-to-r from-cyan-950/80 via-slate-900 to-cyan-950/80 hover:from-cyan-900/90 hover:to-slate-900 border border-cyan-500/50 hover:border-cyan-400 text-cyan-300 hover:text-white font-heading font-extrabold text-xs transition-all flex items-center justify-center gap-2 shadow-sm group/demo cursor-pointer">
                   <span class="text-sm">🎬</span>
-                  <span>Ver Clase 1 Gratis (Sin registro)</span>
+                  <span>Ver Clase Demo (Usuarios registrados)</span>
                   <span class="group-hover/demo:translate-x-0.5 transition-transform text-cyan-400 font-bold">→</span>
-                </a>
+                </button>
               </div>
             ` : ''}
           </div>
@@ -1096,32 +1259,32 @@
     updateCatalogBanner();
   }
 
-  // Renderizar Biblioteca Técnica y Apuntes Teóricos (Guías PDF + LTspice)
+  // Prioridad 3: Renderizar MasterPack (Solo material de lectura en PDF — Sin acceso al aula virtual)
   function renderDigitalGuides() {
     const container = document.getElementById('digital-guides-container');
     if (!container) return;
 
     const isArs = state.currency === 'ARS';
+    const masterPack = DIGITAL_GUIDES[0];
+    if (!masterPack) return;
 
-    const masterPack = DIGITAL_GUIDES.find(g => g.id === 'master-pack-48') || DIGITAL_GUIDES[0];
-    const levelPacks = DIGITAL_GUIDES.filter(g => g.id !== 'master-pack-48');
-
+    const inCart = state.cart.includes(masterPack.id);
     const masterPriceText = isArs ? `$ ${masterPack.priceARS.toLocaleString('es-AR')} ARS` : `US$ ${masterPack.priceUSD}`;
     const masterBtnText = isArs ? `Pagar con Mercado Pago ($ ${masterPack.priceARS.toLocaleString('es-AR')} ARS)` : `Comprar en Gumroad (US$ ${masterPack.priceUSD})`;
     const masterLink = isArs ? masterPack.linkARS : masterPack.linkUSD;
     const masterBtnClass = isArs ? 'btn-mercadopago' : 'btn-gumroad';
 
     container.innerHTML = `
-      <!-- Tarjeta destacada (MASTER PACK) -->
-      <article class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-cyan-950/40 rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-cyan-500/70 shadow-[0_0_35px_rgba(6,182,212,0.22)] overflow-hidden">
-        <div class="absolute -right-16 -top-16 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+      <!-- Tarjeta única (MASTER PACK PDF) -->
+      <article class="relative bg-gradient-to-br from-slate-900 via-slate-900 to-amber-950/25 rounded-3xl p-6 sm:p-8 lg:p-10 border-2 border-amber-500/60 shadow-[0_0_35px_rgba(245,158,11,0.16)] overflow-hidden">
+        <div class="absolute -right-16 -top-16 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
         <div class="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
+
           <div class="lg:col-span-7 space-y-4">
-            <div class="flex flex-wrap items-center gap-3">
-              <span class="inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
-                ⭐ MÁS COMPLETO / RECOMENDADO
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-black text-xs uppercase tracking-wider px-3.5 py-1 rounded-full shadow-md">
+                📄 SOLO MATERIAL DE LECTURA EN PDF — SIN ACCESO AL AULA VIRTUAL
               </span>
               <span class="text-xs font-mono text-cyan-300 bg-cyan-950/80 border border-cyan-700/60 px-3 py-1 rounded-full font-bold">
                 48 GUÍAS PDF + ARCHIVOS .ASC
@@ -1139,24 +1302,24 @@
             <!-- Desglose de contenido -->
             <div class="pt-3 border-t border-slate-800/80 space-y-2.5">
               <h4 class="text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
-                Desglose del contenido incluido:
+                Contenido incluido (entrega digital descargable):
               </h4>
               <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-200">
                 <li class="flex items-start gap-2">
                   <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Niveles 1, 2 y 3 completos</strong> (48 Guías PDF)</span>
+                  <span><strong>48 Guías Técnicas en PDF</strong> (Niveles 1, 2 y 3 completos)</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  <span><strong>Laboratorio virtual:</strong> archivos .asc para LTspice</span>
+                  <span><strong>Archivos .asc</strong> listos para simular en LTspice</span>
                 </li>
                 <li class="flex items-start gap-2">
                   <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
                   <span>Fórmulas de diseño y derivaciones analíticas</span>
                 </li>
                 <li class="flex items-start gap-2">
-                  <svg class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
-                  <span>Soporte técnico directo vía email incluido</span>
+                  <svg class="w-4 h-4 text-amber-400 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span><strong class="text-amber-300">Modalidad lectura PDF:</strong> no incluye clases grabadas ni Aula Virtual</span>
                 </li>
               </ul>
             </div>
@@ -1165,15 +1328,15 @@
           <div class="lg:col-span-5 flex flex-col justify-center items-center lg:items-end">
             <div class="w-full max-w-sm bg-slate-950/90 border border-slate-800 rounded-2xl p-6 text-center space-y-4 shadow-xl">
               <div>
-                <span class="text-xs uppercase font-mono tracking-wider text-slate-400 block mb-1">Inversión Colección Completa</span>
+                <span class="text-xs uppercase font-mono tracking-wider text-slate-400 block mb-1">Inversión MasterPack (48 Guías)</span>
                 <span class="text-3xl sm:text-4xl font-heading font-black text-white block">
                   ${masterPriceText}
                 </span>
-                <span class="text-xs text-emerald-400 font-mono block mt-1">Acceso de por vida • Descarga inmediata</span>
+                <span class="text-xs text-amber-300 font-mono block mt-1">Solo PDF + .ASC · Descarga inmediata</span>
               </div>
 
               ${isArs ? `
-                <button type="button" onclick="pagarConMercadoPago('${masterPack.mpTitle || 'Megapack Guías PDF'}', ${masterPack.priceARS}, '${masterPack.redirectType || 'guia-megapack'}', event)" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 cursor-pointer ${masterBtnClass}">
+                <button type="button" onclick="pagarConMercadoPago('${masterPack.mpTitle || 'MasterPack 48 Guías PDF'}', ${masterPack.priceARS}, '${masterPack.redirectType || 'guia-megapack'}', event, ['${masterPack.id}'])" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 cursor-pointer ${masterBtnClass}">
                   <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                   <span>${masterBtnText}</span>
                 </button>
@@ -1184,6 +1347,14 @@
                 </a>
               `}
 
+              <button type="button" onclick="window.ElectroLab.toggleCart('${masterPack.id}')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                inCart
+                  ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+                  : 'bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700'
+              }">
+                <span>${inCart ? '✓ En el Carrito' : '+ Agregar al Carrito'}</span>
+              </button>
+
               <div class="flex items-center justify-center gap-2 text-[11px] text-slate-400">
                 <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                 <span>Pago 100% seguro • Entrega digital inmediata</span>
@@ -1193,74 +1364,6 @@
 
         </div>
       </article>
-
-      <!-- Tarjetas secundarias (Packs por nivel) -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        ${levelPacks.map((pack, idx) => {
-          const priceText = isArs ? `$ ${pack.priceARS.toLocaleString('es-AR')} ARS` : `US$ ${pack.priceUSD}`;
-          const btnText = isArs ? `Pagar con Mercado Pago ($ ${pack.priceARS.toLocaleString('es-AR')} ARS)` : `Comprar en Gumroad (US$ ${pack.priceUSD})`;
-          const link = isArs ? pack.linkARS : pack.linkUSD;
-          const btnClass = isArs ? 'btn-mercadopago' : 'btn-gumroad';
-          const levelNum = idx + 1;
-
-          return `
-            <article class="bg-slate-900/90 border border-slate-800 hover:border-cyan-500/50 rounded-2xl p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1 shadow-lg">
-              <div>
-                <div class="flex items-center justify-between gap-2 mb-3">
-                  <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-400 bg-cyan-950/60 border border-cyan-800/60 px-2.5 py-1 rounded-md">
-                    Nivel ${levelNum}
-                  </span>
-                  <span class="text-xs text-slate-400 font-mono">Guías PDF + .ASC</span>
-                </div>
-
-                <h4 class="text-lg font-heading font-bold text-white mb-2 leading-snug">
-                  ${pack.title}
-                </h4>
-
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed mb-4">
-                  ${pack.subtitle}
-                </p>
-
-                <ul class="space-y-1.5 mb-6 text-xs text-slate-300">
-                  <li class="flex items-center gap-2">
-                    <span class="text-emerald-400 font-bold">✓</span>
-                    <span>Guías técnicas en PDF descargables</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="text-emerald-400 font-bold">✓</span>
-                    <span>Circuitos y archivos .asc para LTspice</span>
-                  </li>
-                  <li class="flex items-center gap-2">
-                    <span class="text-emerald-400 font-bold">✓</span>
-                    <span>Fórmulas de cálculo y diseño analítico</span>
-                  </li>
-                </ul>
-              </div>
-
-              <div class="pt-4 border-t border-slate-800/80 mt-auto space-y-3">
-                <div class="flex items-baseline justify-between">
-                  <span class="text-xs text-slate-400 font-mono uppercase">Inversión</span>
-                  <span class="text-xl font-heading font-black text-white">
-                    ${priceText}
-                  </span>
-                </div>
-
-                ${isArs ? `
-                  <button type="button" onclick="pagarConMercadoPago('${pack.mpTitle || ('Guías PDF - Curso ' + levelNum)}', ${pack.priceARS}, '${pack.redirectType || ('guia-c' + levelNum)}', event)" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs tracking-wide shadow-md flex items-center justify-center gap-2 cursor-pointer ${btnClass}">
-                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                    <span>${btnText}</span>
-                  </button>
-                ` : `
-                  <a href="${link}" target="_blank" rel="noopener noreferrer" class="w-full py-2.5 px-4 rounded-xl font-bold text-xs tracking-wide shadow-md flex items-center justify-center gap-2 cursor-pointer ${btnClass}">
-                    <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                    <span>${btnText}</span>
-                  </a>
-                `}
-              </div>
-            </article>
-          `;
-        }).join('')}
-      </div>
     `;
   }
 
@@ -1301,6 +1404,7 @@
     state.currency = curr;
     saveState();
     updateCurrencyButtons();
+    renderLiveCourses();
     renderCourses();
     renderDigitalGuides();
     renderConsultingSection(curr);
@@ -1319,65 +1423,79 @@
     if (!btnArs || !btnUsd) return;
 
     if (state.currency === 'ARS') {
-      btnArs.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-cyan-500 text-slate-950 shadow-sm';
-      btnUsd.className = 'px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-white';
+      btnArs.className = 'site-curr-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded-lg bg-cyan-500 text-slate-950 shadow-sm';
+      btnUsd.className = 'site-curr-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg text-slate-400 hover:text-white';
     } else {
-      btnUsd.className = 'px-3 py-1 text-xs font-bold rounded-lg bg-cyan-500 text-slate-950 shadow-sm';
-      btnArs.className = 'px-3 py-1 text-xs font-medium rounded-lg text-slate-400 hover:text-white';
+      btnUsd.className = 'site-curr-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded-lg bg-cyan-500 text-slate-950 shadow-sm';
+      btnArs.className = 'site-curr-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg text-slate-400 hover:text-white';
     }
   }
 
   // Carrito de Compras
-  function toggleCart(courseId) {
-    if (courseId !== 'curso-1' && courseId !== 'curso-2') {
+  function toggleCart(itemId) {
+    const item = findCatalogItem(itemId);
+    if (!isPurchasableItem(item)) {
       showToast('Este curso estará disponible próximamente.', 'info');
       return;
     }
-    const index = state.cart.indexOf(courseId);
+    const index = state.cart.indexOf(itemId);
     if (index > -1) {
       state.cart.splice(index, 1);
-      showToast('Curso eliminado del carrito');
+      showToast('Producto eliminado del carrito');
     } else {
-      state.cart.push(courseId);
-      const course = COURSES.find(c => c.id === courseId);
-      showToast(`¡"${course ? course.title : courseId}" agregado al carrito!`, 'success');
+      state.cart.push(itemId);
+      showToast(`¡"${item ? item.title : itemId}" agregado al carrito!`, 'success');
       // Abrir carrito automáticamente al agregar
       openCartDrawer();
     }
     saveState();
+    renderLiveCourses();
     renderCourses();
+    renderDigitalGuides();
     updateCartUI();
   }
 
-  function agregarAlCarrito(courseId) {
-    const course = COURSES.find(c => c.id === courseId);
-    const isAvailable = course && (course.status === 'disponible' || course.status === 'activo' || course.id === 'curso-1' || course.id === 'curso-2');
-    if (!isAvailable) {
+  function agregarAlCarrito(itemId) {
+    const item = findCatalogItem(itemId);
+    if (!isPurchasableItem(item)) {
       showToast('Este curso estará disponible próximamente.', 'info');
       return;
     }
-    if (!state.cart.includes(courseId)) {
-      state.cart.push(courseId);
-      showToast(`¡"${course ? course.title : courseId}" agregado al carrito!`, 'success');
+    if (!state.cart.includes(itemId)) {
+      state.cart.push(itemId);
+      showToast(`¡"${item ? item.title : itemId}" agregado al carrito!`, 'success');
     }
     openCartDrawer();
     saveState();
+    renderLiveCourses();
     renderCourses();
+    renderDigitalGuides();
     updateCartUI();
   }
 
-  function removeFromCart(courseId) {
-    state.cart = state.cart.filter(id => id !== courseId);
+  function removeFromCart(itemId) {
+    state.cart = state.cart.filter(id => id !== itemId);
     saveState();
+    renderLiveCourses();
     renderCourses();
+    renderDigitalGuides();
     updateCartUI();
   }
 
   function clearCart() {
     state.cart = [];
     saveState();
+    renderLiveCourses();
     renderCourses();
+    renderDigitalGuides();
     updateCartUI();
+  }
+
+  function getItemModalityLabel(item) {
+    if (!item) return '';
+    if (item.id === 'curso-1-vivo') return 'En Vivo · 11 clases + Aula Virtual';
+    if (item.id === 'master-pack-48') return 'Solo PDF + .ASC · Sin Aula Virtual';
+    return 'Clases Grabadas · Acceso al Aula Virtual';
   }
 
   function updateCartUI() {
@@ -1405,20 +1523,25 @@
     if (emptyState) emptyState.classList.add('hidden');
     if (filledState) filledState.classList.remove('hidden');
 
-    const cartCourses = [...new Set(state.cart)].map(id => COURSES.find(c => c.id === id)).filter(Boolean);
+    const cartItems = [...new Set(state.cart)].map(id => findCatalogItem(id)).filter(Boolean);
 
     if (cartItemsContainer) {
-      cartItemsContainer.innerHTML = cartCourses.map(course => {
-        const price = getCoursePrice(course);
+      cartItemsContainer.innerHTML = cartItems.map(item => {
+        const price = getCoursePrice(item);
+        const modLabel = getItemModalityLabel(item);
+        const thumbHtml = item.image
+          ? `<img src="${item.image}" alt="${item.title}" class="w-16 h-12 rounded-lg object-cover shrink-0">`
+          : `<div class="w-16 h-12 rounded-lg bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-300 text-lg shrink-0">📄</div>`;
 
         return `
           <div class="flex items-center gap-3 p-3 bg-slate-900/80 rounded-xl border border-slate-800">
-            <img src="${course.image}" alt="${course.title}" class="w-16 h-12 rounded-lg object-cover shrink-0">
+            ${thumbHtml}
             <div class="flex-1 min-w-0">
-              <h4 class="text-xs font-bold text-white truncate">${course.title}</h4>
+              <h4 class="text-xs font-bold text-white truncate">${item.title}</h4>
+              <span class="text-[10px] text-slate-400 block truncate">${modLabel}</span>
               <span class="text-xs text-cyan-400 font-semibold">${formatMoney(price)}</span>
             </div>
-            <button onclick="window.ElectroLab.removeFromCart('${course.id}')" class="p-1.5 text-slate-400 hover:text-red-400 rounded-lg hover:bg-slate-800 transition-colors" title="Eliminar">
+            <button onclick="window.ElectroLab.removeFromCart('${item.id}')" class="p-1.5 text-slate-400 hover:text-red-400 rounded-lg hover:bg-slate-800 transition-colors" title="Eliminar">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
             </button>
           </div>
@@ -1440,6 +1563,45 @@
     renderCartCheckoutAction(totals);
   }
 
+  function getGumroadCheckoutLinks(cartIds = state.cart) {
+    const uniqueIds = [...new Set(cartIds || [])];
+    const links = [];
+    if (uniqueIds.includes('curso-1-vivo')) {
+      const liveUsd = isClassroomCouponActive() ? 28 : 40;
+      links.push({
+        id: 'curso-1-vivo',
+        url: getLiveCourseGumroadUrl(),
+        label: `Curso 1 Intensivo en Vivo (US$ ${liveUsd})`,
+        btnLabel: `Pagar Curso 1 en Vivo en Gumroad (US$ ${liveUsd})`
+      });
+    }
+    if (uniqueIds.includes('curso-1')) {
+      links.push({
+        id: 'curso-1',
+        url: GUMROAD_CURSO_1_URL,
+        label: 'Curso 1 Grabado (US$ 30)',
+        btnLabel: 'Pagar Curso 1 Grabado en Gumroad (US$ 30)'
+      });
+    }
+    if (uniqueIds.includes('curso-2')) {
+      links.push({
+        id: 'curso-2',
+        url: GUMROAD_CURSO_2_URL,
+        label: 'Curso 2 Grabado (US$ 30)',
+        btnLabel: 'Pagar Curso 2 Grabado en Gumroad (US$ 30)'
+      });
+    }
+    if (uniqueIds.includes('master-pack-48')) {
+      links.push({
+        id: 'master-pack-48',
+        url: GUMROAD_MASTERPACK_URL,
+        label: 'MasterPack 48 Guías PDF (US$ 20)',
+        btnLabel: 'Pagar MasterPack PDF en Gumroad (US$ 20)'
+      });
+    }
+    return links;
+  }
+
   // Renderizar botón de checkout universal del carrito inmediatamente debajo del Total Final
   function renderCartCheckoutAction(totals) {
     const checkoutActionsEl = document.getElementById('cart-checkout-actions');
@@ -1447,53 +1609,63 @@
 
     const currentTotals = totals || calculateCartTotals();
     const isArs = (state.currency === 'ARS');
+    const hasLiveInCart = state.cart.includes('curso-1-vivo');
+    const couponActive = isClassroomCouponActive();
+
+    const couponBlockHtml = hasLiveInCart ? `
+      <div class="mb-3 p-2.5 rounded-xl bg-slate-900/90 border border-slate-800">
+        ${couponActive ? `
+          <div class="flex items-center justify-between gap-2 text-[11px]">
+            <span class="text-emerald-300 font-mono font-bold">✓ Cupón CLASSROOM30 aplicado</span>
+            <button type="button" onclick="window.ElectroLab.clearLiveCoupon()" class="text-slate-400 hover:text-white underline cursor-pointer">Quitar</button>
+          </div>
+        ` : `
+          <div class="flex items-center gap-2">
+            <input id="cart-live-coupon-input" type="text" placeholder="Código opcional" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+            <button type="button" onclick="window.ElectroLab.applyLiveCoupon(document.getElementById('cart-live-coupon-input').value)" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 cursor-pointer">Aplicar</button>
+          </div>
+        `}
+      </div>
+    ` : '';
 
     if (isArs) {
       const arsFormatted = `$${currentTotals.total.toLocaleString('es-AR')} ARS`;
       checkoutActionsEl.innerHTML = `
+        ${couponBlockHtml}
         <button id="btn-cart-checkout" type="button" onclick="window.ElectroLab.checkoutMercadoPago(event)" class="btn-checkout-mp w-full bg-[#009ee3] hover:bg-[#0086c2] text-white font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 text-xs sm:text-sm text-center cursor-pointer select-none">
           <svg class="w-4 h-4 fill-current shrink-0" viewBox="0 0 24 24"><path d="M21 4H3c-1.11 0-2 .89-2 2v12c0 1.11.89 2 2 2h18c1.11 0 2-.89 2-2V6c0-1.11-.89-2-2-2zm0 14H3V6h18v12zm-9-7h7v2h-7zm0 4h4v2h-4zm-6-4h4v6H6z"/></svg>
           <span id="btn-cart-checkout-text">Pagar con Mercado Pago (${arsFormatted})</span>
         </button>
       `;
     } else {
-      const hasC1 = state.cart.includes('curso-1');
-      const hasC2 = state.cart.includes('curso-2');
+      const gumroadLinks = getGumroadCheckoutLinks(state.cart);
 
-      if (hasC1 && hasC2) {
+      if (gumroadLinks.length > 1) {
         checkoutActionsEl.innerHTML = `
+          ${couponBlockHtml}
           <div class="space-y-2.5 w-full">
             <div class="p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-left">
               <p class="text-[11px] text-amber-200 leading-snug">
-                💡 <strong>Acceso Individual en USD:</strong> Cada curso cuenta con su aula virtual independiente. Completa el pago de cada uno para recibir de inmediato sus credenciales oficiales:
+                💡 <strong>Acceso Individual en USD:</strong> Cada producto cuenta con su enlace oficial en Gumroad. Completa cada pago para recibir el acceso correspondiente:
               </p>
             </div>
-            <a id="btn-cart-checkout-c1" href="${GUMROAD_CURSO_1_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center cursor-pointer select-none">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-              <span>1️⃣ Pagar Curso 1 en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-            <a id="btn-cart-checkout-c2" href="${GUMROAD_CURSO_2_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center cursor-pointer select-none">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-              <span>2️⃣ Pagar Curso 2 en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
+            ${gumroadLinks.map((lnk, idx) => `
+              <a id="btn-cart-checkout-${lnk.id}" href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center cursor-pointer select-none">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <span>${idx + 1}. ${lnk.btnLabel}</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            `).join('')}
           </div>
         `;
-      } else if (hasC2) {
-        checkoutActionsEl.innerHTML = `
-          <a id="btn-cart-checkout" href="${GUMROAD_CURSO_2_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center cursor-pointer select-none">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            <span id="btn-cart-checkout-text">Pagar en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </a>
-        `;
       } else {
+        const single = gumroadLinks[0] || { url: GUMROAD_CURSO_1_URL, btnLabel: 'Pagar en Gumroad — Tarjeta / PayPal (US$ 30)' };
         checkoutActionsEl.innerHTML = `
-          <a id="btn-cart-checkout" href="${GUMROAD_CURSO_1_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center cursor-pointer select-none">
+          ${couponBlockHtml}
+          <a id="btn-cart-checkout" href="${single.url}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center cursor-pointer select-none">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            <span id="btn-cart-checkout-text">Pagar en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span id="btn-cart-checkout-text">${single.btnLabel}</span>
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
         `;
       }
@@ -1525,8 +1697,17 @@
 
   // Modal de Temario Completo
   function openSyllabus(courseId) {
-    const course = COURSES.find(c => c.id === courseId);
-    if (!course || !course.syllabus) return;
+    const course = findCatalogItem(courseId);
+    if (!course) return;
+    const baseCourse = course.syllabusId ? COURSES.find(c => c.id === course.syllabusId) : course;
+    const syllabus = (course.syllabus && course.syllabus.length > 0)
+      ? course.syllabus
+      : (baseCourse && baseCourse.syllabus ? baseCourse.syllabus : null);
+    if (!syllabus) return;
+
+    const effectiveLevel = course.level || (baseCourse && baseCourse.level) || 'Inicial a Intermedio';
+    const effectiveProjects = course.projectsCount || (baseCourse && baseCourse.projectsCount) || '10+ Proyectos';
+    const isAvailable = isPurchasableItem(course);
 
     const modal = document.getElementById('syllabus-modal');
     const modalContent = document.getElementById('syllabus-modal-content');
@@ -1553,11 +1734,11 @@
           </div>
           <div>
             <span class="text-slate-500 block">NIVEL</span>
-            <span class="font-bold text-emerald-400">${course.level}</span>
+            <span class="font-bold text-emerald-400">${effectiveLevel}</span>
           </div>
           <div>
             <span class="text-slate-500 block">PROYECTOS</span>
-            <span class="font-bold text-cyan-400">${course.projectsCount}</span>
+            <span class="font-bold text-cyan-400">${effectiveProjects}</span>
           </div>
           <div>
             <span class="text-slate-500 block">CERTIFICADO</span>
@@ -1567,8 +1748,8 @@
 
         <!-- Syllabus Modules Accordion -->
         <div class="space-y-3 mb-8">
-          ${(course.id === 'curso-1' || !course.syllabus[0]?.lessons) ? `
-            ${course.syllabus.map((lesson, idx) => {
+          ${(course.id === 'curso-1' || course.id === 'curso-1-vivo' || !syllabus[0]?.lessons) ? `
+            ${syllabus.map((lesson, idx) => {
               const thumbUrl = lesson.videoId ? `https://img.youtube.com/vi/${lesson.videoId}/mqdefault.jpg` : course.image;
               const lessonTitle = lesson.title || lesson.titulo || `Clase ${idx + 1}`;
               const lessonDuration = lesson.duration || lesson.duracion || '';
@@ -1619,7 +1800,7 @@
               </div>
             `;}).join('')}
           ` : `
-            ${course.syllabus.map((mod, idx) => `
+            ${syllabus.map((mod, idx) => `
               <div class="border border-slate-800 rounded-2xl bg-slate-950/40 overflow-hidden">
                 <button onclick="window.ElectroLab.toggleModuleAccordion(this)" class="w-full text-left p-4 sm:p-5 flex items-center justify-between font-heading font-bold text-sm sm:text-base text-slate-200 hover:text-cyan-400 transition-colors">
                   <span class="flex items-center gap-3">
@@ -1664,17 +1845,24 @@
         <!-- Call to Action Footer -->
         <div class="flex flex-col sm:flex-row items-center justify-between gap-4 p-4 bg-slate-950 rounded-2xl border border-slate-800">
           <div>
-            <span class="text-xs text-slate-400 block">${(course.id === 'curso-1' || course.id === 'curso-2') ? 'Acceso Inmediato y de por vida' : 'Inversión Oficial'}</span>
+            <span class="text-xs text-slate-400 block">${isAvailable ? 'Acceso Inmediato y de por vida' : 'Inversión Oficial'}</span>
             <div class="text-2xl font-black text-white">
               ${formatMoney(getCoursePrice(course))}
             </div>
           </div>
           <div class="flex items-center gap-3 w-full sm:w-auto">
-            ${(course.id === 'curso-1' || course.id === 'curso-2') ? `
-              <button onclick="window.ElectroLab.toggleCart('${course.id}'); window.ElectroLab.closeSyllabus();" class="w-full sm:w-auto bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-                <span>Inscribirme en este Curso</span>
-              </button>
+            ${isAvailable ? `
+              ${course.id === 'curso-1-vivo' ? `
+                <button onclick="window.ElectroLab.closeSyllabus(); window.ElectroLab.openLiveEnrollModal();" class="w-full sm:w-auto bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                  <span>Inscribirme al Curso en Vivo</span>
+                </button>
+              ` : `
+                <button onclick="window.ElectroLab.toggleCart('${course.id}'); window.ElectroLab.closeSyllabus();" class="w-full sm:w-auto bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold px-6 py-3 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                  <span>Inscribirme en este Curso</span>
+                </button>
+              `}
             ` : (window.ElectroLabAuth && window.ElectroLabAuth.isInWaitlist(course.id)) ? `
               <button disabled class="w-full sm:w-auto bg-emerald-950/70 text-emerald-300 border border-emerald-500/40 font-bold px-6 py-3 rounded-xl flex items-center justify-center gap-2 cursor-default">
                 <span>✓</span>
@@ -1717,13 +1905,14 @@
 
   // Control de Acceso a Clases y Modal Informativo
   function handleLessonAccess(courseId, lessonId) {
+    const accessCourseId = courseId === 'curso-1-vivo' ? 'curso-1' : courseId;
     const user = window.ElectroLabAuth ? window.ElectroLabAuth.getCurrentUser() : null;
-    const hasAccess = window.ElectroLabAuth && window.ElectroLabAuth.hasCourseAccess(courseId);
+    const hasAccess = window.ElectroLabAuth && window.ElectroLabAuth.hasCourseAccess(accessCourseId);
 
     if (user && hasAccess) {
-      let targetUrl = `./aula.html?course=${encodeURIComponent(courseId)}`;
+      let targetUrl = `./aula.html?curso=${encodeURIComponent(accessCourseId)}`;
       if (lessonId) {
-        targetUrl += `&lesson=${encodeURIComponent(lessonId)}`;
+        targetUrl += `&leccion=${encodeURIComponent(lessonId)}`;
       }
       window.location.href = targetUrl;
     } else {
@@ -1732,9 +1921,11 @@
   }
 
   function openAccessNoticeModal(courseId, lessonId) {
-    const course = COURSES.find(c => c.id === courseId) || COURSES[0];
+    const course = findCatalogItem(courseId) || COURSES[0];
     const user = window.ElectroLabAuth ? window.ElectroLabAuth.getCurrentUser() : null;
     const price = getCoursePrice(course);
+    const targetAulaId = course.syllabusId || course.id;
+    const loginRedirect = `aula.html?curso=${encodeURIComponent(targetAulaId)}${lessonId ? `&leccion=${encodeURIComponent(lessonId)}` : ''}`;
 
     const modal = document.getElementById('access-notice-modal');
     const body = document.getElementById('access-notice-modal-body');
@@ -1767,19 +1958,19 @@
           <div class="text-[11px] font-mono font-bold text-cyan-400 uppercase">${course.tag}</div>
           <div class="font-bold text-sm text-white">${course.title}</div>
           <div class="flex items-center justify-between pt-2 border-t border-slate-900 text-xs">
-            <span class="text-slate-400">Inversión única de acceso de por vida:</span>
+            <span class="text-slate-400">Inversión única de acceso:</span>
             <span class="text-base font-black text-cyan-300">${formatMoney(price)}</span>
           </div>
         </div>
 
         <div class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <a href="./login.html" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-all border border-slate-700 flex items-center justify-center gap-2">
+            <a href="./login.html?redirect=${encodeURIComponent(loginRedirect)}" class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold py-3 px-4 rounded-xl text-xs transition-all border border-slate-700 flex items-center justify-center gap-2">
               <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
               <span>${user ? 'Cambiar de Cuenta' : 'Iniciar Sesión'}</span>
             </a>
 
-            ${(course.id === 'curso-1' || course.id === 'curso-2') ? `
+            ${isPurchasableItem(course) ? `
               <button onclick="window.ElectroLab.enrollAndCheckout('${course.id}')" class="w-full bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-heading font-extrabold py-3 px-4 rounded-xl text-xs transition-all shadow-lg shadow-cyan-500/20 flex items-center justify-center gap-2">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
                 <span>Adquirir Curso</span>
@@ -1813,24 +2004,48 @@
     }
   }
 
-  function enrollAndCheckout(courseId) {
+  function enrollAndCheckout(itemId) {
     closeAccessNoticeModal();
     closeSyllabus();
-    if (courseId !== 'curso-1' && courseId !== 'curso-2') {
+    const item = findCatalogItem(itemId);
+    if (!isPurchasableItem(item)) {
       showToast('Este curso estará disponible próximamente.', 'info');
       return;
     }
-    if (!state.cart.includes(courseId)) {
-      state.cart.push(courseId);
+    if (!state.cart.includes(itemId)) {
+      state.cart.push(itemId);
       saveState();
+      renderLiveCourses();
+      renderCourses();
+      renderDigitalGuides();
       updateCartUI();
     }
     openCartDrawer();
   }
 
-  // Compatibilidad hacia atrás (redirección a control de acceso)
-  function openDemoVideo() {
-    handleLessonAccess('curso-1', 'c1_l1');
+  // Control de acceso exclusivo para usuarios registrados en la Clase Demo
+  function openDemoAccess(event) {
+    if (event && event.preventDefault) event.preventDefault();
+    const demoUrl = './aula.html?curso=curso-1&leccion=1&demo=1';
+    if (window.ElectroLabAuth && typeof window.ElectroLabAuth.requireAuthForDemo === 'function') {
+      return window.ElectroLabAuth.requireAuthForDemo(demoUrl, event);
+    }
+    let currentUser = null;
+    try {
+      const raw = localStorage.getItem('electrolab_user');
+      if (raw) currentUser = JSON.parse(raw);
+    } catch (e) {}
+    if (currentUser && currentUser.email && currentUser.role !== 'guest') {
+      window.location.href = demoUrl;
+      return true;
+    }
+    window.location.href = `./login.html?redirect=${encodeURIComponent('aula.html?curso=curso-1&leccion=1&demo=1')}`;
+    return false;
+  }
+
+  // Compatibilidad hacia atrás
+  function openDemoVideo(event) {
+    return openDemoAccess(event);
   }
 
   function closeDemoVideo() {
@@ -1840,7 +2055,7 @@
   // Pasarelas de Pago Oficiales
 
   // Integración Oficial Mercado Pago Checkout Pro (Serverless Function en Vercel)
-  async function pagarConMercadoPago(title, price, redirectType, event, courses = null) {
+  async function pagarConMercadoPago(title, price, redirectType, event, courses = null, coupon = null) {
     const btn = (event && event.currentTarget) || (typeof window !== 'undefined' && window.event ? window.event.currentTarget : null);
     const originalText = btn ? btn.innerText : '';
     try {
@@ -1849,10 +2064,17 @@
         btn.disabled = true;
       }
 
+      const activeCoupon = coupon !== null ? coupon : (state.liveCoupon || '');
       const res = await fetch('/api/create-preference', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ title, price, redirectType, courses: courses || (state && state.cart ? state.cart : []) })
+        body: JSON.stringify({
+          title,
+          price,
+          redirectType,
+          courses: courses || (state && state.cart ? state.cart : []),
+          coupon: activeCoupon
+        })
       });
       const data = await res.json();
       if (data && data.init_point) {
@@ -1877,17 +2099,110 @@
   function checkoutMercadoPago(event) {
     const totals = calculateCartTotals();
     const cartCourseNames = state.cart.map(id => {
-      const c = COURSES.find(item => item.id === id);
+      const c = findCatalogItem(id);
       return c ? c.title : id;
     }).join(' + ');
     const title = cartCourseNames ? `Inscripción: ${cartCourseNames}` : 'Curso Oficial ElectroLab';
     const price = totals.total || 45000;
     let redirectType = 'curso';
     if (state.cart.length === 1) {
-      if (state.cart[0] === 'curso-1') redirectType = 'curso-c1';
+      if (state.cart[0] === 'curso-1-vivo') redirectType = 'curso-c1-vivo';
+      else if (state.cart[0] === 'curso-1') redirectType = 'curso-c1';
       else if (state.cart[0] === 'curso-2') redirectType = 'curso-c2';
+      else if (state.cart[0] === 'master-pack-48') redirectType = 'guia-megapack';
+    } else if (state.cart.length > 0 && state.cart.every(id => id === 'master-pack-48')) {
+      redirectType = 'guia-megapack';
     }
-    pagarConMercadoPago(title, price, redirectType, event, state.cart);
+    pagarConMercadoPago(title, price, redirectType, event, state.cart, state.liveCoupon);
+  }
+
+  // Modal de Inscripción al Curso Intensivo en Vivo (con soporte de cupón opcional sin exhibirlo al público)
+  function openLiveEnrollModal() {
+    const course = LIVE_COURSES[0];
+    if (!course) return;
+    const modal = document.getElementById('payment-modal');
+    const container = document.getElementById('payment-modal-body');
+    if (!modal || !container) return;
+
+    const isArs = state.currency === 'ARS';
+    const currentPrice = getCoursePrice(course, state.currency);
+    const couponActive = isClassroomCouponActive();
+    const gumroadUrl = getLiveCourseGumroadUrl();
+    const priceLabel = isArs ? `$ ${currentPrice.toLocaleString('es-AR')} ARS` : `US$ ${currentPrice}`;
+
+    container.innerHTML = `
+      <div class="relative bg-slate-900 border border-emerald-500/40 rounded-3xl p-6 sm:p-7 max-w-lg w-full shadow-2xl text-slate-100 space-y-5">
+        <button type="button" onclick="window.ElectroLab.closePaymentModal()" class="absolute top-5 right-5 text-slate-400 hover:text-white p-2 rounded-lg hover:bg-slate-800 transition-colors cursor-pointer" title="Cerrar ventana">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+
+        <div class="space-y-1.5 pr-8">
+          <span class="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">
+            Inscripción Curso Intensivo en Vivo
+          </span>
+          <h3 class="text-lg sm:text-xl font-heading font-extrabold text-white leading-snug">${course.title}</h3>
+        </div>
+
+        <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 space-y-2 text-xs text-slate-300">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Duración:</span>
+            <span class="font-bold text-white">${course.duration}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Inicio:</span>
+            <span class="font-bold text-emerald-300 text-right">${course.schedule}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-slate-400">Incluye:</span>
+            <span class="font-semibold text-cyan-300 text-right">${course.includes}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-800">
+            <span class="text-slate-200 font-bold">Total a abonar (pago único):</span>
+            <span class="text-xl font-heading font-black text-white font-mono">${priceLabel}</span>
+          </div>
+        </div>
+
+        <!-- Campo opcional para código / cupón (oculto al público general sin sugerir códigos) -->
+        <div class="bg-slate-950/60 border border-slate-800/80 rounded-2xl p-3.5 space-y-2">
+          <label for="live-modal-coupon-input" class="text-[11px] font-mono text-slate-400 block">
+            Código de inscripción / cupón (opcional)
+          </label>
+          ${couponActive ? `
+            <div class="flex items-center justify-between gap-2 bg-emerald-500/10 border border-emerald-500/30 rounded-xl px-3 py-2 text-xs">
+              <span class="text-emerald-300 font-mono font-bold">✓ Cupón CLASSROOM30 aplicado (${priceLabel})</span>
+              <button type="button" onclick="window.ElectroLab.clearLiveCoupon('live')" class="text-slate-400 hover:text-white underline text-[11px] cursor-pointer">Quitar</button>
+            </div>
+          ` : `
+            <form onsubmit="event.preventDefault(); window.ElectroLab.applyLiveCoupon(document.getElementById('live-modal-coupon-input').value, 'live')" class="flex gap-2">
+              <input id="live-modal-coupon-input" type="text" placeholder="Ingresá tu código si tenés uno" class="flex-1 min-w-0 bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-400">
+              <button type="submit" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 text-xs font-bold border border-slate-700 transition-colors cursor-pointer">
+                Aplicar
+              </button>
+            </form>
+          `}
+        </div>
+
+        ${isArs ? `
+          <button type="button" onclick="window.ElectroLab.pagarConMercadoPago('${course.title}', ${currentPrice}, 'curso-c1-vivo', event, ['${course.id}'], '${state.liveCoupon}')" class="btn-checkout-mp w-full bg-[#009ee3] hover:bg-[#0086c2] text-white font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg shadow-sky-500/25 flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+            <span>Pagar con Mercado Pago (${priceLabel})</span>
+          </button>
+        ` : `
+          <a href="${gumroadUrl}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm cursor-pointer">
+            <span>Pagar en Gumroad — Tarjeta / PayPal (${priceLabel})</span>
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        `}
+
+        <div class="pt-1 border-t border-slate-800 text-center">
+          <a href="https://wa.me/5491123065347?text=Hola%20Daniel%2C%20tengo%20una%20consulta%20sobre%20el%20Curso%20Intensivo%20en%20Vivo..." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-xs text-emerald-400 hover:text-emerald-300 font-semibold">
+            <span>¿Dudas sobre la cursada en vivo? Escribime por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    `;
+
+    modal.classList.remove('hidden');
+    document.body.classList.add('overflow-hidden');
   }
 
   function checkoutTransferencia() {
@@ -1899,12 +2214,11 @@
   }
 
   function checkoutPayPal() {
-    const hasC1 = state.cart.includes('curso-1');
-    const hasC2 = state.cart.includes('curso-2');
-    if (hasC1 && hasC2) {
+    const links = getGumroadCheckoutLinks(state.cart);
+    if (links.length > 1) {
       openCartDrawer();
-    } else if (hasC2) {
-      window.open(GUMROAD_CURSO_2_URL, '_blank');
+    } else if (links.length === 1) {
+      window.open(links[0].url, '_blank');
     } else {
       window.open(GUMROAD_CURSO_1_URL, '_blank');
     }
@@ -1960,12 +2274,16 @@
     if (method === 'paypal' || method === 'gumroad') {
       state.currency = 'USD';
       updateCurrencyButtons();
+      renderLiveCourses();
       renderCourses();
+      renderDigitalGuides();
       updateCartUI();
     } else if (method === 'mercadopago') {
       state.currency = 'ARS';
       updateCurrencyButtons();
+      renderLiveCourses();
       renderCourses();
+      renderDigitalGuides();
       updateCartUI();
     }
 
@@ -2005,48 +2323,37 @@
         </div>
       `;
     } else {
-      const hasC1 = state.cart.includes('curso-1');
-      const hasC2 = state.cart.includes('curso-2');
+      const gumroadLinks = getGumroadCheckoutLinks(state.cart);
 
-      title = (hasC1 && hasC2)
-        ? 'Pagar en Gumroad — Tarjeta / PayPal (2 Cursos)'
+      title = gumroadLinks.length > 1
+        ? `Pagar en Gumroad — Tarjeta / PayPal (${gumroadLinks.length} Productos)`
         : `Pagar en Gumroad — Tarjeta / PayPal (${formatMoney(totals.total, 'USD')})`;
 
       let buttonsHtml = '';
-      if (hasC1 && hasC2) {
+      if (gumroadLinks.length > 1) {
         buttonsHtml = `
           <div class="space-y-2.5">
             <div class="p-2.5 bg-amber-500/10 border border-amber-500/30 rounded-xl text-left">
               <p class="text-[11px] text-amber-200 leading-snug">
-                💡 <strong>Acceso Individual en USD:</strong> Para habilitar de inmediato tu acceso exclusivo a cada aula virtual, abona cada curso con su enlace oficial en Gumroad:
+                💡 <strong>Acceso Individual en USD:</strong> Para habilitar de inmediato tu acceso exclusivo a cada producto, abona cada uno con su enlace oficial en Gumroad:
               </p>
             </div>
-            <a href="${GUMROAD_CURSO_1_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center select-none cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-              <span>1️⃣ Pagar Curso 1 en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
-            <a href="${GUMROAD_CURSO_2_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center select-none cursor-pointer">
-              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-              <span>2️⃣ Pagar Curso 2 en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-            </a>
+            ${gumroadLinks.map((lnk, idx) => `
+              <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center select-none cursor-pointer">
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <span>${idx + 1}. ${lnk.btnLabel}</span>
+                <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            `).join('')}
           </div>
         `;
-      } else if (hasC2) {
-        buttonsHtml = `
-          <a href="${GUMROAD_CURSO_2_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center select-none cursor-pointer">
-            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            <span>Pagar en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-          </a>
-        `;
       } else {
+        const single = gumroadLinks[0] || { url: GUMROAD_CURSO_1_URL, btnLabel: 'Pagar en Gumroad — Tarjeta / PayPal (US$ 30)' };
         buttonsHtml = `
-          <a href="${GUMROAD_CURSO_1_URL}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center select-none cursor-pointer">
+          <a href="${single.url}" target="_blank" rel="noopener noreferrer" class="btn-gumroad w-full font-heading font-extrabold py-3.5 px-4 rounded-xl transition-all shadow-lg flex items-center justify-center gap-2 text-xs sm:text-sm text-center select-none cursor-pointer">
             <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
-            <span>Pagar en Gumroad — Tarjeta / PayPal (US$ 30)</span>
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+            <span>${single.btnLabel}</span>
+            <svg class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
           </a>
         `;
       }
@@ -2449,10 +2756,19 @@
     CALENDLY_ASESORIA_URL,
     MP_ASESORIA_URL,
     GUMROAD_ASESORIA_URL,
+    GUMROAD_CURSO_1_VIVO_URL,
+    GUMROAD_CURSO_1_VIVO_CLASSROOM_URL,
     GUMROAD_CURSO_1_URL,
     GUMROAD_CURSO_2_URL,
+    GUMROAD_MASTERPACK_URL,
+    LIVE_COURSES,
+    applyLiveCoupon,
+    clearLiveCoupon,
+    isClassroomCouponActive,
+    openLiveEnrollModal,
     setCurrency,
     updateCatalogBanner,
+    renderLiveCourses,
     toggleCart,
     agregarAlCarrito,
     addToCart: agregarAlCarrito,
@@ -2468,6 +2784,7 @@
     openAccessNoticeModal,
     closeAccessNoticeModal,
     enrollAndCheckout,
+    openDemoAccess,
     openDemoVideo,
     closeDemoVideo,
     checkoutMercadoPago,

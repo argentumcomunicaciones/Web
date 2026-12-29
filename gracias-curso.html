@@ -189,6 +189,8 @@
 
     const urlParams = new URLSearchParams(window.location.search);
     const cursoParam = urlParams.get('curso') || 'c1';
+    const modalidadParam = urlParams.get('modalidad') || '';
+    const montoParam = urlParams.get('monto');
     const paymentId = urlParams.get('payment_id') || urlParams.get('collection_id');
     const paymentStatus = urlParams.get('status') || urlParams.get('collection_status');
 
@@ -213,7 +215,14 @@
       }, 3500);
     } else {
       const info = linksCursos[cursoParam] || linksCursos.c1;
-      document.getElementById('curso-identificador').innerText = info.nombre;
+      const isLive = modalidadParam === 'vivo';
+      const displayNombre = isLive
+        ? 'Curso Intensivo en Vivo — Curso 1: Introducción a la Electrónica y Análisis de Circuitos (11 clases + acompañamiento)'
+        : info.nombre;
+      const realMonto = montoParam && !isNaN(Number(montoParam))
+        ? Number(montoParam)
+        : (isLive ? 60000 : 45000);
+      document.getElementById('curso-identificador').innerText = displayNombre;
       
       const btnAula = document.getElementById('btn-aula-virtual');
       btnAula.href = info.aulaUrl;
@@ -241,7 +250,7 @@
       } catch (e) {}
 
       // Registro en Google Sheets mediante GET para máxima compatibilidad con Apps Script
-      const registroUrl = `${SCRIPT_URL}?email=${encodeURIComponent('Operación MP #' + paymentId)}&curso=${encodeURIComponent(info.nombre)}&monto=45000`;
+      const registroUrl = `${SCRIPT_URL}?email=${encodeURIComponent('Operación MP #' + paymentId)}&curso=${encodeURIComponent(displayNombre)}&monto=${encodeURIComponent(realMonto)}`;
       fetch(registroUrl, { mode: 'no-cors' }).catch(err => console.error("Error registrando en Sheets:", err));
     }
   </script>

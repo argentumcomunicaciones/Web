@@ -77,32 +77,42 @@ export default async function handler(req, res) {
     const payerName = `${payerFirstName} ${payerLastName}`.trim() || 'Alumno ElectroLab';
     const amount = payment.transaction_amount || payment.total_paid_amount || 45000;
 
-    // Identificar los cursos adquiridos
+    // Identificar los cursos adquiridos y modalidad
     let courses = [];
-    if (payment.metadata && Array.isArray(payment.metadata.courses) && payment.metadata.courses.length > 0) {
-      courses = payment.metadata.courses;
+    let modalidad = payment.metadata?.modalidad || '';
+    let redirectType = payment.metadata?.redirect_type || '';
+    if (payment.metadata && Array.isArray(payment.metadata.courses)) {
+      courses = payment.metadata.courses.map(c => (c === 'curso-1-vivo' ? 'curso-1' : c));
     } else if (payment.external_reference) {
       try {
         const ext = JSON.parse(payment.external_reference);
-        if (Array.isArray(ext.courses) && ext.courses.length > 0) {
-          courses = ext.courses;
+        if (Array.isArray(ext.courses)) {
+          courses = ext.courses.map(c => (c === 'curso-1-vivo' ? 'curso-1' : c));
         }
+        if (!modalidad && ext.modalidad) modalidad = ext.modalidad;
+        if (!redirectType && ext.redirectType) redirectType = ext.redirectType;
       } catch (e) {}
     }
 
-    // Deducción por título o descripción si no vino en metadata
-    if (courses.length === 0) {
+    const isPdfOnly = redirectType.startsWith('guia-');
+
+    // Deducción por título o descripción si no vino en metadata (solo si no es MasterPack PDF)
+    if (courses.length === 0 && !isPdfOnly) {
       const desc = `${payment.description || ''} ${payment.additional_info?.items?.[0]?.title || ''}`.toLowerCase();
-      if (desc.includes('curso 1') || desc.includes('introducción')) courses.push('curso-1');
-      if (desc.includes('curso 2') || desc.includes('diodos')) courses.push('curso-2');
-      if (courses.length === 0) {
-        // Si no se pudo deducir, por defecto asignamos curso-1
-        courses.push('curso-1');
+      if (desc.includes('masterpack') || desc.includes('megapack') || desc.includes('guías pdf')) {
+        courses = [];
+      } else {
+        if (desc.includes('curso 1') || desc.includes('introducción')) courses.push('curso-1');
+        if (desc.includes('curso 2') || desc.includes('diodos')) courses.push('curso-2');
+        if (desc.includes('en vivo')) modalidad = 'vivo';
+        if (courses.length === 0) {
+          courses.push('curso-1');
+        }
       }
     }
 
-    // 1. Habilitar cursos en Firestore (colección 'usuarios')
-    if (payerEmail) {
+    // 1. Habilitar cursos en Firestore (colección 'usuarios', solo si incluye acceso al aula)
+    if (payerEmail && courses.length > 0) {
       await upsertFirestoreStudent(payerEmail, courses, payerName, {
         lastPaymentGateway: 'MercadoPago',
         lastPaymentId: String(paymentId)
@@ -110,14 +120,19 @@ export default async function handler(req, res) {
     }
 
     // 2. Registrar la venta en Google Sheets con el email real
+    const isLive = modalidad === 'vivo' || redirectType === 'curso-1-vivo';
     const cursoTitulos = {
-      'curso-1': 'Curso 1: Introducción a la Electrónica, Análisis de Circuitos',
-      'curso-2': 'Curso 2: Diodos, Fuentes Lineales Reguladas y Fuentes Conmutadas',
-      'curso-3': 'Curso 3: Amplificación con Transistores',
-      'curso-4': 'Curso 4: Amplificadores Operacionales',
-      'curso-5': 'Curso 5: Microcontroladores'
+      'curso-1': isLive
+        ? 'Curso Intensivo en Vivo — Curso 1: Introducción a la Electrónica y Análisis de Circuitos'
+        : 'Curso 1: Introducción a la Electrónica, Análisis de Circuitos (Grabado)',
+      'curso-2': 'Curso 2: Diodos, Fuentes Lineales Reguladas y Fuentes Conmutadas (Grabado)',
+      'curso-3': 'Curso 3: Amplificación con Transistores (Grabado)',
+      'curso-4': 'Curso 4: Amplificadores Operacionales (Grabado)',
+      'curso-5': 'Curso 5: Microcontroladores (Grabado)'
     };
-    const cursoNombre = courses.map(c => cursoTitulos[c] || c).join(' + ') || payment.description || 'Curso Oficial ElectroLab';
+    const cursoNombre = isPdfOnly
+      ? (payment.metadata?.item_title || 'MasterPack: 48 Guías PDF (Solo lectura)')
+      : (courses.map(c => cursoTitulos[c] || c).join(' + ') || payment.description || 'Curso Oficial ElectroLab');
 
     await appendGoogleSheetsSale(
       payerEmail || `MP#${paymentId}`,

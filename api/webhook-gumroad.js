@@ -39,7 +39,9 @@ export default async function handler(req, res) {
     const fullName = data.full_name || data.name || (email ? email.split('@')[0] : 'Alumno Internacional');
 
     // Monto formateado
-    let priceFormatted = (permalink.includes('soknil') || productName.toLowerCase().includes('asesor')) ? 'US$ 20' : 'US$ 30';
+    let priceFormatted = (permalink.includes('soknil') || permalink.includes('mnqyqj') || productName.toLowerCase().includes('asesor') || productName.toLowerCase().includes('master'))
+      ? 'US$ 20'
+      : (permalink.includes('vxgkk') || productName.toLowerCase().includes('en vivo') ? 'US$ 40' : 'US$ 30');
     if (data.price) {
       const num = Number(data.price);
       if (!isNaN(num)) {
@@ -65,12 +67,18 @@ export default async function handler(req, res) {
     let courses = [];
     let cursoLabel = '';
 
-    if (permalink.includes('hkrqipz') || productName.toLowerCase().includes('curso 1')) {
+    if (permalink.includes('vxgkk') || productName.toLowerCase().includes('en vivo')) {
       courses = ['curso-1'];
-      cursoLabel = 'Curso 1: Introducción a la Electrónica, Análisis de Circuitos';
+      cursoLabel = 'Curso Intensivo en Vivo — Curso 1: Introducción a la Electrónica y Análisis de Circuitos';
+    } else if (permalink.includes('hkrqipz') || productName.toLowerCase().includes('curso 1')) {
+      courses = ['curso-1'];
+      cursoLabel = 'Curso 1: Introducción a la Electrónica, Análisis de Circuitos (Grabado)';
     } else if (permalink.includes('ewrowc') || productName.toLowerCase().includes('curso 2')) {
       courses = ['curso-2'];
-      cursoLabel = 'Curso 2: Diodos, Fuentes Lineales Reguladas y Fuentes Conmutadas';
+      cursoLabel = 'Curso 2: Diodos, Fuentes Lineales Reguladas y Fuentes Conmutadas (Grabado)';
+    } else if (permalink.includes('mnqyqj') || productName.toLowerCase().includes('master')) {
+      courses = [];
+      cursoLabel = 'MasterPack: 48 Guías PDF + .ASC (Solo lectura)';
     } else if (permalink.includes('soknil') || productName.toLowerCase().includes('asesor')) {
       courses = [];
       cursoLabel = 'Asesoría Técnica 1 a 1 | ElectroLab';

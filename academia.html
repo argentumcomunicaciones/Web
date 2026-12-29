@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <title>Academia Online y Biblioteca Técnica | ElectroLab Educativa</title>
-  <meta name="description" content="Cursos oficiales de electrónica y microcontroladores con simulación en LTspice, Clase 1 Gratis sin registro y Biblioteca Técnica de 48 Guías en PDF + archivos .asc.">
+  <meta name="description" content="Cursos en Vivo con acceso al aula y acompañamiento, cursos asincrónicos grabados con simulación en LTspice y MasterPack de 48 Guías PDF + archivos .asc.">
 
   <!-- Favicon -->
   <link rel="icon" href="./logo.jpg">
@@ -150,70 +150,130 @@
             <span class="text-cyan-400 font-bold">Academia Online</span>
           </div>
           <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
-            <a href="#cursos" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 transition-colors">5 Cursos</a>
-            <a href="#biblioteca" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 transition-colors">Biblioteca (48 Guías)</a>
+            <a href="#cursos-vivo" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 hover:border-emerald-400 text-emerald-300 transition-colors">1. En Vivo</a>
+            <a href="#cursos" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 transition-colors">2. Grabados (5)</a>
+            <a href="#biblioteca" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 text-slate-300 hover:text-amber-300 transition-colors">3. MasterPack PDF</a>
             <a href="./asesoria.html" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-emerald-500/40 text-slate-300 hover:text-emerald-300 transition-colors">Asesoría 1 a 1 &rarr;</a>
             <a href="./index.html#soluciones" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-600 text-slate-400 hover:text-white transition-colors">&larr; Capacitaciones</a>
           </div>
         </div>
 
         <!-- Academia Header -->
-        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-6">
           <div>
             <span class="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase block mb-2">
-              ACADEMIA ONLINE · FORMACIÓN ABIERTA Y RECURSOS TÉCNICOS
+              ACADEMIA ONLINE · MODALIDADES DE FORMACIÓN Y RECURSOS
             </span>
             <h1 class="text-3xl sm:text-5xl font-heading font-extrabold text-white tracking-tight">
-              Academia Online, Clase Muestra y Biblioteca Técnica
+              Academia Online y Biblioteca Técnica
             </h1>
           </div>
           <p class="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
-            Formación estructurada desde análisis de circuitos CC/CA, semiconductores y fuentes hasta amplificación, operacionales y microcontroladores, con simulaciones en LTspice y acceso permanente al Aula Virtual.
+            Elegí tu modalidad según el nivel de acompañamiento: cursada intensiva en vivo, cursos asincrónicos a tu ritmo con Aula Virtual o el MasterPack de lectura en PDF.
           </p>
         </div>
 
-        <!-- Acceso Directo a Clase Muestra Gratuita (Sin Registro) -->
-        <div class="mb-10 p-6 sm:p-7 rounded-3xl bg-slate-900/90 border border-cyan-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <!-- Comparativa clara de las 3 Categorías -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+          <a href="#cursos-vivo" class="group p-5 rounded-2xl bg-gradient-to-br from-emerald-950/50 to-slate-900 border-2 border-emerald-500/50 hover:border-emerald-400 transition-all shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-mono font-black uppercase tracking-wider text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">Prioridad 1 · En Vivo</span>
+              <span class="text-xs font-mono font-bold text-white">$60.000 / US$ 40</span>
+            </div>
+            <h2 class="text-base font-heading font-bold text-white group-hover:text-emerald-300 transition-colors">Curso en Vivo + Acompañamiento</h2>
+            <p class="text-xs text-slate-400 mt-1">11 clases sincrónicas · Inicio lunes 4/1 · Incluye acceso al Aula Virtual + seguimiento docente.</p>
+          </a>
+
+          <a href="#cursos" class="group p-5 rounded-2xl bg-slate-900/90 border border-cyan-500/40 hover:border-cyan-400 transition-all shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-mono font-black uppercase tracking-wider text-cyan-300 bg-cyan-500/15 border border-cyan-500/30 px-2.5 py-0.5 rounded-full">Prioridad 2 · Grabado</span>
+              <span class="text-xs font-mono font-bold text-white">$45.000 / US$ 30</span>
+            </div>
+            <h2 class="text-base font-heading font-bold text-white group-hover:text-cyan-300 transition-colors">Cursos Asincrónicos (A tu ritmo)</h2>
+            <p class="text-xs text-slate-400 mt-1">Clases grabadas en HD · Incluye acceso permanente al Aula Virtual y simulaciones.</p>
+          </a>
+
+          <a href="#biblioteca" class="group p-5 rounded-2xl bg-slate-900/90 border border-amber-500/40 hover:border-amber-400 transition-all shadow-lg">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-[10px] font-mono font-black uppercase tracking-wider text-amber-300 bg-amber-500/15 border border-amber-500/30 px-2.5 py-0.5 rounded-full">Prioridad 3 · Solo PDF</span>
+              <span class="text-xs font-mono font-bold text-white">$30.000 / US$ 20</span>
+            </div>
+            <h2 class="text-base font-heading font-bold text-white group-hover:text-amber-300 transition-colors">MasterPack (48 Guías PDF + .ASC)</h2>
+            <p class="text-xs text-slate-400 mt-1">Solo material de lectura en PDF y archivos LTspice · Sin acceso al Aula Virtual.</p>
+          </a>
+        </div>
+
+        <!-- Acceso a Clase Demo (Exclusivo Usuarios Registrados) -->
+        <div class="mb-12 p-6 sm:p-7 rounded-3xl bg-slate-900/90 border border-cyan-500/30 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div class="space-y-1.5 max-w-2xl">
             <span class="inline-block text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300 bg-cyan-950/70 border border-cyan-800/60 px-3 py-1 rounded-full">
-              CLASE MUESTRA ABIERTA · SIN REGISTRO
+              CLASE DEMO · EXCLUSIVO USUARIOS REGISTRADOS
             </span>
             <h2 class="text-lg sm:text-xl font-heading font-extrabold text-white">
-              Probá el Aula Virtual con la Clase 1 Gratis del Curso 1
+              Probá el Aula Virtual con la Clase Demo del Curso 1
             </h2>
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-              Accedé de forma inmediata a la Lección 1 completa del Curso 1 (video HD, enfoque metodológico y material introductorio) sin necesidad de crear cuenta ni dejar tarjeta.
+              Iniciá sesión o registrá tu cuenta gratuita para ver la Lección 1 completa del Curso 1 (video HD, metodología paso a paso y guía introductoria) dentro del Aula Virtual.
             </p>
           </div>
-          <a href="./aula.html?curso=curso-1&leccion=1&demo=1" class="shrink-0 inline-flex items-center justify-center gap-2 bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-500/40 hover:border-cyan-400 font-heading font-bold text-sm px-6 py-3.5 rounded-xl transition-all">
-            <span>Abrir Clase 1 Gratis</span>
+          <a href="./aula.html?curso=curso-1&leccion=1&demo=1" onclick="return window.ElectroLabAuth ? window.ElectroLabAuth.requireAuthForDemo('./aula.html?curso=curso-1&leccion=1&demo=1', event) : true" class="shrink-0 inline-flex items-center justify-center gap-2 bg-cyan-500/15 hover:bg-cyan-500 text-cyan-300 hover:text-slate-950 border border-cyan-500/40 hover:border-cyan-400 font-heading font-bold text-sm px-6 py-3.5 rounded-xl transition-all">
+            <span>Abrir Clase Demo</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
         </div>
 
-        <!-- Catálogo de Cursos (Precios Limpios y Directos) -->
-        <div id="cursos" class="scroll-mt-24">
+        <!-- ================= PRIORIDAD 1: CURSOS EN VIVO (SINCRÓNICOS) ================= -->
+        <div id="cursos-vivo" class="scroll-mt-24 mb-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
+            <div>
+              <span class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-emerald-400 uppercase mb-1.5">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                PRIORIDAD 1 · CURSOS EN VIVO (SINCRÓNICOS)
+              </span>
+              <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-white">
+                Cursos en Vivo con acceso al aula y acompañamiento
+              </h2>
+            </div>
+            <span class="text-xs font-mono text-slate-400">Modalidad sincrónica · Pago único</span>
+          </div>
+
+          <!-- Populated dynamically by renderLiveCourses() in app.js -->
+          <div id="live-courses-container" class="space-y-6">
+          </div>
+        </div>
+
+        <!-- ================= PRIORIDAD 2: CURSOS ASINCRÓNICOS (CLASES GRABADAS) ================= -->
+        <div id="cursos" class="scroll-mt-24 pt-10 border-t border-slate-800/80">
+          <div class="mb-6">
+            <span class="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase block mb-1.5">
+              PRIORIDAD 2 · MODALIDAD ASINCRÓNICA (CLASES GRABADAS)
+            </span>
+            <h2 class="text-2xl sm:text-3xl font-heading font-extrabold text-white">
+              Cursos Asincrónicos a tu Ritmo con Acceso al Aula Virtual
+            </h2>
+          </div>
+
           <div id="catalog-status-banner" class="mb-8 p-6 rounded-3xl bg-slate-900/80 border border-slate-800 shadow-lg">
             <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
               <div class="space-y-1.5 max-w-2xl">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">Cupos promocionales disponibles · Habilitación inmediata en el Aula Virtual</span>
+                  <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+                  <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-300">Clases grabadas · Acceso inmediato al Aula Virtual</span>
                   <span id="catalog-badge-proximamente" class="text-[10px] font-mono bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-0.5 rounded-full font-semibold">Cursos 3 al 5: Próximamente</span>
                 </div>
                 <h3 id="catalog-banner-title" class="text-lg sm:text-xl font-heading font-bold text-white">
                   Cursos 1 y 2 disponibles para ingreso y cursada inmediata
                 </h3>
-                <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
-                  Arancel único por curso con acceso de por vida al Aula Virtual, clases grabadas en HD, esquemáticos en PDF, archivos de simulación en LTspice y recursos descargables.
+                <p id="catalog-banner-desc" class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+                  Modalidad asincrónica con clases grabadas a tu ritmo: <strong class="text-emerald-400 font-mono text-sm sm:text-base">$45.000 ARS / US$ 30</strong> por curso (pago único). Incluye acceso al aula virtual, clases en video HD, esquemas y recursos en Google Drive.
                 </p>
               </div>
 
               <div class="shrink-0">
                 <div class="px-5 py-3.5 rounded-2xl bg-slate-950/90 border border-slate-800 text-center">
-                  <span class="text-[10px] text-slate-400 uppercase font-mono block">Arancel por Curso</span>
-                  <span class="text-xl sm:text-2xl font-extrabold font-mono text-white block mt-0.5">$ 45.000 ARS</span>
-                  <span class="text-xs text-cyan-400 font-mono block">US$ 30 (Exterior)</span>
+                  <span class="text-[10px] text-slate-400 uppercase font-mono block">Valor Fijo · Grabado</span>
+                  <span id="catalog-banner-price-ars" class="text-xl sm:text-2xl font-extrabold font-mono text-white block mt-0.5">$ 45.000 ARS</span>
+                  <span id="catalog-banner-price-usd" class="text-xs text-cyan-400 font-mono block">US$ 30</span>
                 </div>
               </div>
             </div>
@@ -275,23 +335,26 @@
 
         <!-- Section Header -->
         <div class="text-center max-w-3xl mx-auto mb-12">
-          <span class="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase bg-slate-900 border border-slate-800 px-3.5 py-1.5 rounded-full inline-block mb-3">
-            MATERIAL TÉCNICO DIGITAL &amp; SIMULACIONES
+          <span class="text-xs font-mono font-bold tracking-widest text-amber-300 uppercase bg-amber-950/50 border border-amber-500/40 px-3.5 py-1.5 rounded-full inline-block mb-3">
+            PRIORIDAD 3 · SOLO MATERIAL DE LECTURA EN PDF — SIN ACCESO AL AULA VIRTUAL
           </span>
           <h2 class="text-3xl sm:text-4xl font-heading font-extrabold text-white tracking-tight mb-4">
-            Biblioteca Técnica: Guías en PDF y Archivos LTspice
+            MasterPack: 48 Guías Técnicas en PDF y Archivos LTspice
           </h2>
+          <p class="text-xs sm:text-sm text-slate-400 leading-relaxed">
+            Colección técnica completa en formato descargable ($ 30.000 ARS / US$ 20). Ideal para estudio autónomo y simulación, sin clases en video ni acceso al Aula Virtual.
+          </p>
 
           <!-- Aclaración bilingüe -->
           <div class="bg-slate-900/85 border border-slate-800 rounded-2xl p-4 sm:p-5 text-left shadow-lg mt-6">
             <div class="space-y-3 text-xs sm:text-sm">
               <div class="flex items-start gap-3">
                 <span class="px-2.5 py-1 rounded bg-cyan-500/15 text-cyan-300 font-mono text-[11px] font-bold shrink-0 mt-0.5 border border-cyan-500/30">ESPAÑOL</span>
-                <p class="text-slate-300 leading-relaxed font-medium">Guías técnicas en PDF de alta resolución + archivos de simulación .asc listos para correr en LTspice.</p>
+                <p class="text-slate-300 leading-relaxed font-medium">48 guías técnicas en PDF de alta resolución + archivos de simulación .asc listos para correr en LTspice. Solo material de lectura (no incluye Aula Virtual).</p>
               </div>
               <div class="flex items-start gap-3 pt-2 border-t border-slate-800/80">
                 <span class="px-2.5 py-1 rounded bg-emerald-500/15 text-emerald-300 font-mono text-[11px] font-bold shrink-0 mt-0.5 border border-emerald-500/30">ENGLISH</span>
-                <p class="text-slate-300 leading-relaxed font-medium">All schematics, formulas, math and LTspice simulation files are 100% universal. Direct email support included.</p>
+                <p class="text-slate-300 leading-relaxed font-medium">48 high-resolution PDF engineering guides + LTspice .asc files (PDF reading pack only — no classroom access).</p>
               </div>
             </div>
           </div>
@@ -391,7 +454,7 @@
               <svg class="faq-icon w-5 h-5 text-slate-500 transition-transform duration-200 transform shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
             </button>
             <div class="faq-content hidden px-5 pb-5 pt-1 text-xs sm:text-sm text-slate-400 leading-relaxed border-t border-slate-900">
-              El acceso es inmediato una vez confirmado el pago. Ingresás con tu correo electrónico al <strong>Aula Virtual</strong> con todos los videos en Full HD, esquemáticos en PDF, archivos <code>.asc</code> de LTspice y recursos descargables en Google Drive, con acceso de por vida y futuras actualizaciones.
+              En los <strong>Cursos en Vivo</strong> y <strong>Cursos Asincrónicos (grabados)</strong> el acceso se habilita inmediatamente con tu correo dentro del <strong>Aula Virtual</strong> (clases en HD, esquemáticos en PDF, archivos <code>.asc</code> de LTspice y recursos en Google Drive). En el <strong>MasterPack</strong> recibís únicamente la descarga digital de las 48 guías PDF + archivos <code>.asc</code> (sin acceso al Aula Virtual).
             </div>
           </div>
 
@@ -491,10 +554,11 @@
           <ul class="space-y-2 text-xs">
             <li><a href="./index.html" class="hover:text-cyan-400 transition-colors">&larr; Volver a Inicio</a></li>
             <li><a href="./direccion-y-trayectoria.html" class="hover:text-cyan-400 transition-colors">Dirección y Trayectoria</a></li>
-            <li><a href="./academia.html#cursos" class="text-cyan-400 font-semibold">Cursos Online</a></li>
-            <li><a href="./academia.html#biblioteca" class="hover:text-cyan-400 transition-colors">Biblioteca (48 Guías PDF)</a></li>
+            <li><a href="./academia.html#cursos-vivo" class="text-emerald-400 font-semibold hover:text-emerald-300 transition-colors">Curso en Vivo</a></li>
+            <li><a href="./academia.html#cursos" class="text-cyan-400 font-semibold">Cursos Grabados</a></li>
+            <li><a href="./academia.html#biblioteca" class="hover:text-cyan-400 transition-colors">MasterPack (48 Guías PDF)</a></li>
             <li><a href="./asesoria.html" class="hover:text-cyan-400 transition-colors">Asesoría 1 a 1</a></li>
-            <li><a href="./aula.html?curso=curso-1&leccion=1&demo=1" class="hover:text-cyan-400 transition-colors">Clase 1 Gratis (Demo)</a></li>
+            <li><a href="./aula.html?curso=curso-1&leccion=1&demo=1" onclick="return window.ElectroLabAuth ? window.ElectroLabAuth.requireAuthForDemo('./aula.html?curso=curso-1&leccion=1&demo=1', event) : true" class="hover:text-cyan-400 transition-colors">Clase Demo (Alumnos)</a></li>
             <li><a href="./login.html" class="hover:text-cyan-400 transition-colors">Acceso Aula Virtual</a></li>
           </ul>
         </div>
@@ -610,9 +674,9 @@
   </div>
 
   <!-- Scripts (exactamente los mismos motores de auth y tienda que index.html) -->
-  <script src="./auth.js?v=1.1"></script>
-  <script src="app.js?v=4.6"></script>
-  <script src="./widget-consultas.js?v=1.3"></script>
+  <script src="./auth.js?v=1.2"></script>
+  <script src="app.js?v=4.7"></script>
+  <script src="./widget-consultas.js?v=1.4"></script>
   <!-- Vercel Analytics -->
   <script defer src="/_vercel/insights/script.js"></script>
 </body>

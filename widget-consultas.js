@@ -191,18 +191,18 @@
           <span class="elw-topic-name">Cursos Online, Guías PDF / LTspice y Asesoría 1 a 1</span>
         </div>
         <div class="elw-links">
-          <a href="./aula.html?curso=curso-1&leccion=1&demo=1" class="elw-link-card elw-link-primary">
+          <a href="./aula.html?curso=curso-1&leccion=1&demo=1" id="elw-demo-link" class="elw-link-card elw-link-primary">
             <span>
-              <span class="elw-link-title">Probar Clase 1 Gratis (Sin registro)</span>
-              <span class="elw-link-desc">Ingresá directo a la Lección 1 del Curso 1</span>
+              <span class="elw-link-title">Ver Clase Demo (Usuarios registrados)</span>
+              <span class="elw-link-desc">Iniciá sesión gratuita para ver la Lección 1 del Curso 1</span>
             </span>
             <span class="elw-opt-arrow" aria-hidden="true">&rarr;</span>
           </a>
 
           <a href="./academia.html" class="elw-link-card">
             <span>
-              <span class="elw-link-title">Ver Cursos y Pack de 48 Guías PDF + .ASC</span>
-              <span class="elw-link-desc">Temarios, simulaciones LTspice y medios de pago</span>
+              <span class="elw-link-title">Ver Cursos en Vivo, Grabados y MasterPack PDF</span>
+              <span class="elw-link-desc">Modalidades en vivo ($60.000), grabados ($45.000) y 48 Guías PDF ($30.000)</span>
             </span>
             <span class="elw-opt-arrow" aria-hidden="true">&rarr;</span>
           </a>
@@ -223,6 +223,25 @@
         renderMenu();
         setOpen(true, false);
       });
+
+      const demoLink = document.getElementById('elw-demo-link');
+      if (demoLink) {
+        demoLink.addEventListener('click', function (e) {
+          e.stopPropagation();
+          const demoUrl = './aula.html?curso=curso-1&leccion=1&demo=1';
+          if (window.ElectroLabAuth && typeof window.ElectroLabAuth.requireAuthForDemo === 'function') {
+            setOpen(false, true);
+            return window.ElectroLabAuth.requireAuthForDemo(demoUrl, e);
+          }
+          let u = null;
+          try { u = JSON.parse(localStorage.getItem('electrolab_user') || 'null'); } catch (err) {}
+          if (!u || !u.email || u.role === 'guest') {
+            e.preventDefault();
+            window.location.href = './login.html?redirect=' + encodeURIComponent('/aula.html?curso=curso-1&leccion=1&demo=1');
+            return false;
+          }
+        });
+      }
 
       const asesoriaLink = document.getElementById('elw-asesoria-link');
       if (asesoriaLink) {

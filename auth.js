@@ -943,6 +943,61 @@
     }, 500);
   }
 
+  function showDemoAuthNoticeModal(loginUrl) {
+    let modal = document.getElementById('el-demo-auth-modal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'el-demo-auth-modal';
+      modal.className = 'fixed inset-0 z-[9999] bg-black/80 backdrop-blur-md flex items-center justify-center p-4';
+      modal.innerHTML = `
+        <div class="relative bg-slate-900 border border-cyan-500/40 rounded-3xl p-6 sm:p-8 max-w-md w-full shadow-2xl text-center space-y-4 text-slate-100">
+          <div class="w-14 h-14 rounded-2xl bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 flex items-center justify-center mx-auto">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <span class="inline-block text-[10px] font-mono font-bold uppercase tracking-widest text-cyan-300 bg-cyan-950/70 border border-cyan-800/60 px-3 py-1 rounded-full">
+            Acceso Exclusivo Alumnos Registrados
+          </span>
+          <h3 class="text-xl font-heading font-extrabold text-white">
+            Iniciá sesión para ver la Clase Demo
+          </h3>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            La Clase Demo es exclusiva para usuarios registrados. Iniciá sesión o creá tu cuenta gratuita y te llevaremos directo a la clase.
+          </p>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-2">
+            <a id="el-demo-auth-go" href="${loginUrl}" class="flex-1 bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-heading font-extrabold text-xs sm:text-sm py-3 px-4 rounded-xl transition-all">
+              Iniciar sesión / Registrarme &rarr;
+            </a>
+            <button type="button" id="el-demo-auth-close" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-bold border border-slate-700 transition-colors cursor-pointer">
+              Cancelar
+            </button>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      modal.addEventListener('click', function (ev) {
+        if (ev.target === modal) modal.remove();
+      });
+      const closeBtn = modal.querySelector('#el-demo-auth-close');
+      if (closeBtn) closeBtn.addEventListener('click', () => modal.remove());
+    } else {
+      const goBtn = modal.querySelector('#el-demo-auth-go');
+      if (goBtn) goBtn.href = loginUrl;
+    }
+  }
+
+  function requireAuthForDemo(targetUrl = './aula.html?curso=curso-1&leccion=1&demo=1', event = null) {
+    if (event) event.preventDefault();
+    const user = getCurrentUser();
+    if (user && user.email && user.role !== 'guest') {
+      window.location.href = targetUrl;
+      return true;
+    }
+    const cleanTarget = targetUrl.startsWith('./') ? targetUrl.slice(1) : (targetUrl.startsWith('/') ? targetUrl : '/' + targetUrl);
+    const loginUrl = `./login.html?redirect=${encodeURIComponent(cleanTarget)}`;
+    showDemoAuthNoticeModal(loginUrl);
+    return false;
+  }
+
   // Exponer API en el objeto global
   window.ElectroLabAuth = {
     getCurrentUser,
@@ -968,6 +1023,7 @@
     getWaitlist,
     sendWaitlistNotification,
     updateNavAuthUI,
+    requireAuthForDemo,
     getDb
   };
 
