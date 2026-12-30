@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Curso Intensivo en Vivo — Electrónica y Circuitos | ElectroLab Educativa</title>
+  <meta name="description" content="Curso Intensivo en Vivo de 11 clases (inicio lunes 4 de enero). Metodología teoría + simulación en LTspice + práctica, con acceso permanente al Aula Virtual y acompañamiento docente.">
+
+  <link rel="icon" href="./logo.jpg">
+
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              cyan: '#06b6d4',
+              blue: '#2563eb',
+              dark: '#060913',
+              card: '#0f172a',
+              emerald: '#10b981'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            heading: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    }
+  </script>
+
+  <link rel="stylesheet" href="./styles.css?v=4.6">
+  <link rel="stylesheet" href="./widget-consultas.css?v=1.1">
+</head>
+<body class="bg-[#060913] text-slate-100 font-sans selection:bg-cyan-500 selection:text-slate-950 min-h-screen flex flex-col circuit-grid-bg">
+
+  <!-- ================= HEADER & NAVIGATION ================= -->
+  <header class="site-header sticky top-0 z-40 bg-[#060913]/90 backdrop-blur-xl border-b border-slate-800/80">
+    <div class="site-header-inner max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+      <div class="site-header-row flex items-center justify-between h-20 gap-2 sm:gap-4">
+
+        <a href="./index.html" class="site-brand flex items-center gap-2.5 sm:gap-3.5 group min-w-0">
+          <div class="site-brand-icon relative w-10 h-10 sm:w-12 sm:h-12 rounded-xl bg-slate-900 border border-slate-700/80 p-0.5 flex items-center justify-center overflow-hidden shrink-0 group-hover:border-cyan-400 transition-all shadow-md group-hover:shadow-[0_0_15px_rgba(6,182,212,0.35)]">
+            <img src="./logo.jpg" alt="ElectroLab Educativa" class="w-full h-full object-cover rounded-lg" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=100&q=80'">
+          </div>
+          <div class="flex flex-col justify-center select-none min-w-0">
+            <span class="site-brand-title font-heading font-extrabold text-base sm:text-xl text-white tracking-tight leading-none group-hover:text-cyan-400 transition-colors">
+              ElectroLab
+            </span>
+            <span class="site-brand-sub font-heading font-extrabold text-xs sm:text-base text-cyan-400 tracking-tight leading-none mt-1 group-hover:text-cyan-300 transition-colors">
+              Educativa
+            </span>
+          </div>
+        </a>
+
+        <nav aria-label="Navegación principal" class="hidden lg:flex items-center justify-center gap-5 xl:gap-7 font-medium text-sm text-slate-300 mx-auto px-4 whitespace-nowrap">
+          <a href="./index.html#soluciones" class="hover:text-cyan-400 transition-colors">Soluciones</a>
+          <a href="./direccion-y-trayectoria.html" class="hover:text-cyan-400 transition-colors">Trayectoria</a>
+          <a href="./academia.html" class="text-cyan-400 font-semibold bg-cyan-500/10 border border-cyan-500/30 px-3 py-1.5 rounded-lg">Academia</a>
+          <a href="./asesoria.html" class="hover:text-cyan-400 transition-colors">Asesoría 1 a 1</a>
+          <a href="./login.html" class="hover:text-cyan-400 transition-colors">Aula Virtual</a>
+        </nav>
+
+        <div class="site-header-actions flex items-center gap-1.5 sm:gap-3 shrink-0 md:pl-4 md:border-l md:border-slate-800/80 md:ml-2">
+          <div class="site-currency-switcher flex items-center bg-slate-900 border border-slate-800 p-0.5 sm:p-1 rounded-xl shrink-0">
+            <button id="curr-ars" type="button" onclick="window.ElectroLab.setCurrency('ARS')" class="site-curr-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-bold rounded-lg bg-cyan-500 text-slate-950 shadow-sm transition-all cursor-pointer whitespace-nowrap">
+              ARS $
+            </button>
+            <button id="curr-usd" type="button" onclick="window.ElectroLab.setCurrency('USD')" class="site-curr-btn px-2 sm:px-2.5 py-1 text-[11px] sm:text-xs font-medium rounded-lg text-slate-400 hover:text-white transition-all cursor-pointer whitespace-nowrap">
+              USD $
+            </button>
+          </div>
+
+          <button id="btn-open-cart" type="button" aria-label="Abrir carrito" class="site-cart-btn relative flex items-center gap-1.5 sm:gap-2 bg-slate-900 hover:bg-slate-800 border border-slate-700/80 hover:border-cyan-500/60 text-slate-200 hover:text-white px-2 sm:px-3 py-1.5 sm:py-2 rounded-xl text-xs font-bold transition-all shrink-0">
+            <svg class="w-4 h-4 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span class="hidden sm:inline">Carrito</span>
+            <span id="cart-badge" class="w-5 h-5 rounded-full bg-cyan-500/15 border border-cyan-500/40 text-cyan-300 flex items-center justify-center text-[11px] font-black">0</span>
+          </button>
+
+          <div id="nav-auth-container" class="hidden md:flex items-center">
+            <a href="./login.html" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-700/80 hover:border-cyan-400 text-xs font-semibold text-slate-300 hover:text-white bg-slate-900/60 transition-all">
+              <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"/></svg>
+              <span class="hidden sm:inline">Acceso Alumnos</span>
+            </a>
+          </div>
+
+          <button id="mobile-menu-btn" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu" class="site-menu-toggle lg:hidden w-10 h-10 min-w-[40px] min-h-[40px] flex items-center justify-center text-slate-300 hover:text-white rounded-xl bg-slate-900/70 border border-slate-800 hover:border-cyan-500/50 hover:bg-slate-800 transition-colors shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl px-4 py-4 space-y-1.5 max-h-[calc(100vh-5rem)] overflow-y-auto">
+      <a href="./index.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Inicio</a>
+      <a href="./academia.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Academia (Modalidades)</a>
+      <a href="./curso-vivo.html" class="block py-2 px-3 rounded-xl font-bold text-emerald-300 bg-emerald-500/10">Curso en Vivo</a>
+      <a href="./cursos-asincronicos.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Cursos Grabados</a>
+      <a href="./masterpack.html" class="block py-2 px-3 rounded-xl font-semibold text-amber-300 hover:text-amber-200 hover:bg-slate-900/70">MasterPack (48 PDFs)</a>
+      <a href="./capacitacion-b2b.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Capacitación B2B</a>
+      <a href="./kits-institucionales.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-amber-300 hover:bg-slate-900/70">Kits Institucionales</a>
+      <a href="./asesoria.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-emerald-300 hover:bg-slate-900/70">Asesoría 1 a 1</a>
+      <a href="./direccion-y-trayectoria.html" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Trayectoria</a>
+      <a href="./index.html#contacto" class="block py-2 px-3 rounded-xl font-semibold text-slate-200 hover:text-cyan-400 hover:bg-slate-900/70">Contacto</a>
+      <div class="pt-2.5 mt-2 border-t border-slate-800 flex flex-wrap gap-2">
+        <a id="mobile-auth-link" href="./login.html" class="flex-1 text-center py-2.5 px-3 rounded-xl bg-cyan-500/15 border border-cyan-500/40 text-xs font-bold text-cyan-300">Acceso Alumnos / Aula Virtual</a>
+        <a id="mobile-admin-link" href="./admin.html" class="hidden py-2.5 px-3 rounded-xl bg-purple-500/20 border border-purple-500/40 text-xs font-bold text-purple-300">Admin</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-grow">
+
+    <!-- ================= HERO & TARJETA DE INSCRIPCIÓN EN VIVO ================= -->
+    <section class="pt-10 sm:pt-12 pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Breadcrumb & Switch Modalidades -->
+        <div class="mb-8 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-2 text-xs font-mono text-slate-400">
+            <a href="./index.html" class="hover:text-cyan-400 transition-colors">Inicio</a>
+            <span>/</span>
+            <a href="./academia.html" class="hover:text-cyan-400 transition-colors">Academia Online</a>
+            <span>/</span>
+            <span class="text-emerald-400 font-bold">Curso en Vivo</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 text-xs font-mono">
+            <a href="./academia.html" class="px-3 py-1.5 rounded-lg bg-slate-950 border border-slate-800 hover:border-slate-600 text-slate-300 hover:text-white transition-colors">&larr; Volver a Academia</a>
+            <a href="./cursos-asincronicos.html" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-cyan-500/40 text-slate-300 hover:text-cyan-300 transition-colors">Cursos Grabados</a>
+            <a href="./masterpack.html" class="px-3 py-1.5 rounded-lg bg-slate-900/90 border border-slate-800 hover:border-amber-500/40 text-slate-300 hover:text-amber-300 transition-colors">MasterPack PDF</a>
+          </div>
+        </div>
+
+        <!-- Título y propuesta -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-6">
+          <div>
+            <span class="inline-flex items-center gap-2 text-xs font-mono font-bold tracking-widest text-emerald-400 uppercase mb-2">
+              <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+              PRIORIDAD 1 · CURSADA SINCRÓNICA CON ACOMPAÑAMIENTO DOCENTE
+            </span>
+            <h1 class="text-3xl sm:text-5xl font-heading font-extrabold text-white tracking-tight">
+              Curso Intensivo en Vivo — Curso 1
+            </h1>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 max-w-md leading-relaxed">
+            La misma secuencia temática oficial del Curso 1 en formato 100% en vivo por videoconferencia, con resolución de dudas en tiempo real y acceso permanente al Aula Virtual.
+          </p>
+        </div>
+
+        <!-- Contenedor dinámico renderizado por renderLiveCourses() en app.js -->
+        <div id="live-courses-container" class="space-y-6">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ================= METODOLOGÍA: TEORÍA + SIMULACIÓN + PRÁCTICA ================= -->
+    <section class="py-16 bg-slate-950/70 border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl mb-10">
+          <span class="text-xs font-mono font-bold tracking-widest text-cyan-400 uppercase block mb-2">
+            METODOLOGÍA DE CURSADA
+          </span>
+          <h2 class="text-2xl sm:text-4xl font-heading font-extrabold text-white">
+            Cómo trabajamos en cada una de las 11 clases
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 font-mono font-black text-sm">01</span>
+            <h3 class="text-lg font-heading font-bold text-white">Teoría aplicada y cálculo</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Abordamos leyes y teoremas fundamentales con criterio ingenieril real (sin matemática abstracta desconectada), resolviendo circuitos paso a paso en vivo.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-emerald-500/15 border border-emerald-500/35 text-emerald-300 font-mono font-black text-sm">02</span>
+            <h3 class="text-lg font-heading font-bold text-white">Simulación en LTspice</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Validamos cada circuito calculado mediante análisis DC, transitorio (RC/RL) y AC/resonancia en LTspice antes de pasar al armado físico.
+            </p>
+          </div>
+
+          <div class="p-6 sm:p-7 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <span class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-300 font-mono font-black text-sm">03</span>
+            <h3 class="text-lg font-heading font-bold text-white">Práctica + Aula Virtual</h3>
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Mediciones reales, guías PDF, archivos .asc, grabaciones de apoyo en el Aula Virtual y devolución directa sobre tus consultas y entregas.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TEMARIO DE LAS 11 CLASES ================= -->
+    <section class="py-16 bg-[#060913] border-t border-slate-800/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <span class="text-xs font-mono font-bold tracking-widest text-emerald-400 uppercase block mb-2">
+              SECUENCIA COMPLETA · 11 CLASES EN VIVO
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-heading font-extrabold text-white">
+              Programa Temático — Curso 1
+            </h2>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <button type="button" onclick="window.ElectroLab.openSyllabus('curso-1-vivo')" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-xs font-bold text-cyan-300 transition-colors cursor-pointer">
+              Ver detalle y descripciones &rarr;
+            </button>
+            <button type="button" onclick="window.ElectroLab.openLiveEnrollModal()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-heading font-extrabold text-xs transition-colors cursor-pointer">
+              Inscribirme ahora
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs sm:text-sm">
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 01</span><span class="font-bold text-white">Ley de Ohm y Magnitudes Fundamentales</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 02</span><span class="font-bold text-white">Leyes de Kirchhoff y Potencia Eléctrica</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 03</span><span class="font-bold text-white">Circuitos Serie y Paralelo · Divisores</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 04</span><span class="font-bold text-white">Resolución de Redes y Transformación Y-Delta</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 05</span><span class="font-bold text-white">Métodos Sistemáticos: Mallas y Nodos</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 06</span><span class="font-bold text-white">Teoremas de Thévenin, Norton y Superposición</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 07</span><span class="font-bold text-white">Capacitores y Transitorios RC</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 08</span><span class="font-bold text-white">Inductores y Circuitos RL</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 09</span><span class="font-bold text-white">Corriente Alterna (CA) y Fasores</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 10</span><span class="font-bold text-white">Impedancia Compleja en Redes RLC</span></div>
+          <div class="p-4 rounded-2xl bg-slate-900/85 border border-slate-800"><span class="font-mono text-emerald-400 font-bold block mb-1">Clase 11</span><span class="font-bold text-white">Resonancia, Filtros RLC y Cierre Integrador</span></div>
+          <div class="p-4 rounded-2xl bg-cyan-950/35 border border-cyan-500/30 flex flex-col justify-between gap-2">
+            <span class="font-mono text-cyan-300 font-bold">¿Querés probar primero?</span>
+            <a href="./aula.html?curso=curso-1&leccion=1&demo=1" onclick="return window.ElectroLabAuth ? window.ElectroLabAuth.requireAuthForDemo('./aula.html?curso=curso-1&leccion=1&demo=1', event) : true" class="text-xs font-heading font-extrabold text-cyan-300 hover:text-white transition-colors">
+              Abrir Clase Demo (Usuarios registrados) &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="bg-black text-slate-400 border-t border-slate-900 py-12 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+
+        <div class="space-y-4 md:col-span-2">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 overflow-hidden">
+              <img src="./logo.jpg" alt="Logo ElectroLab Educativa" class="w-full h-full object-cover">
+            </div>
+            <span class="font-heading font-extrabold text-white text-lg">ElectroLab Educativa</span>
+          </div>
+          <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+            Capacitación técnica para empresas (B2B), capacitación docente en instituciones educativas con kits de laboratorio, academia online y recursos educativos de electrónica aplicada.
+          </p>
+          <div class="text-xs text-slate-500 font-mono">
+            electrolabeducativa.com.ar · Argentina
+          </div>
+          <div class="text-xs text-slate-400 font-mono flex items-center gap-2">
+            <svg class="w-3.5 h-3.5 text-cyan-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <a href="mailto:info@electrolabeducativa.com.ar" class="hover:text-cyan-400 transition-colors">info@electrolabeducativa.com.ar</a>
+          </div>
+          <div class="flex items-center gap-2.5 pt-1">
+            <a href="https://www.youtube.com/@ElectroLabEducativa" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-red-500/50 hover:bg-red-500/10 hover:shadow-[0_0_15px_rgba(239,68,68,0.25)] text-slate-400 hover:text-red-400 flex items-center justify-center transition-all duration-200 group" aria-label="Canal oficial de YouTube de ElectroLab Educativa" title="YouTube: @ElectroLabEducativa">
+              <svg class="w-4 h-4 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+            </a>
+            <a href="https://www.instagram.com/profesordeelectronica/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-pink-500/50 hover:bg-pink-500/10 hover:shadow-[0_0_15px_rgba(236,72,153,0.25)] text-slate-400 hover:text-pink-400 flex items-center justify-center transition-all duration-200 group" aria-label="Perfil oficial de Instagram de ElectroLab Educativa" title="Instagram: @profesordeelectronica">
+              <svg class="w-4 h-4 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/ElectroLab.Educativa/" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-xl bg-slate-900/80 hover:bg-slate-800 border border-slate-800 hover:border-blue-500/50 hover:bg-blue-500/10 hover:shadow-[0_0_15px_rgba(59,130,246,0.25)] text-slate-400 hover:text-blue-400 flex items-center justify-center transition-all duration-200 group" aria-label="Página oficial de Facebook de ElectroLab Educativa" title="Facebook: ElectroLab.Educativa">
+              <svg class="w-4 h-4 transition-transform group-hover:scale-110" viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono font-bold text-white uppercase tracking-wider mb-4">Capacitaciones</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="./capacitacion-b2b.html" class="hover:text-cyan-400 transition-colors">Capacitación Técnica para Empresas (B2B)</a></li>
+            <li><a href="./kits-institucionales.html" class="hover:text-amber-400 transition-colors">Capacitación Docente + Kits de Laboratorio</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-mono font-bold text-white uppercase tracking-wider mb-4">Academia y Sitio</h4>
+          <ul class="space-y-2 text-xs">
+            <li><a href="./academia.html" class="hover:text-cyan-400 transition-colors">&larr; Volver a Academia</a></li>
+            <li><a href="./curso-vivo.html" class="text-emerald-400 font-semibold">Curso en Vivo</a></li>
+            <li><a href="./cursos-asincronicos.html" class="hover:text-cyan-400 transition-colors">Cursos Grabados</a></li>
+            <li><a href="./masterpack.html" class="hover:text-amber-300 transition-colors">MasterPack (48 Guías PDF)</a></li>
+            <li><a href="./asesoria.html" class="hover:text-cyan-400 transition-colors">Asesoría 1 a 1</a></li>
+            <li><a href="./login.html" class="hover:text-cyan-400 transition-colors">Acceso Aula Virtual</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 border-t border-slate-900 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-600 gap-4">
+        <p>© 2026 ElectroLab Educativa. Todos los derechos reservados.</p>
+        <p class="font-mono text-[11px] text-slate-500">Dirección Técnica: Daniel Barrio · Zona Norte y Argentina.</p>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ================= SHOPPING CART DRAWER ================= -->
+  <div id="cart-overlay" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none"></div>
+
+  <div id="cart-drawer" class="fixed top-0 right-0 bottom-0 w-full max-w-md bg-slate-950 border-l border-slate-800 z-50 p-4 sm:p-6 pb-6 sm:pb-8 flex flex-col h-full overflow-hidden transform translate-x-full transition-transform duration-300 shadow-2xl text-slate-100">
+    <div class="flex items-center justify-between pb-3 sm:pb-4 border-b border-slate-800 shrink-0">
+      <div class="flex items-center gap-2">
+        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <h3 class="font-heading font-bold text-lg text-white">Carrito de Compras</h3>
+        <span id="cart-drawer-count" class="text-xs text-slate-400 font-mono">(0)</span>
+      </div>
+      <button id="btn-close-cart" class="text-slate-400 hover:text-white p-1.5 rounded-lg hover:bg-slate-900 transition-colors" title="Cerrar carrito">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cart-empty-state" class="flex-1 flex flex-col items-center justify-center py-16 text-center space-y-4">
+      <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 text-slate-500 mx-auto flex items-center justify-center">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      </div>
+      <h4 class="font-heading font-bold text-slate-300">Tu carrito está vacío</h4>
+      <p class="text-xs text-slate-500 max-w-xs mx-auto">Seleccioná un curso o material de la Academia Online para inscribirte.</p>
+      <a href="./academia.html" class="bg-cyan-500/10 border border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/20 text-xs font-bold px-4 py-2 rounded-xl transition-colors inline-block">
+        Ver Modalidades
+      </a>
+    </div>
+
+    <div id="cart-filled-state" class="hidden flex-1 flex flex-col justify-between min-h-0 overflow-hidden">
+      <div id="cart-items-container" class="flex-1 overflow-y-auto space-y-3 py-3 pr-1 min-h-0"></div>
+      <div class="pt-3 border-t border-slate-800 space-y-3 shrink-0 bg-slate-950 pb-2">
+        <div class="space-y-2 text-xs text-slate-400 bg-slate-900/80 p-3.5 rounded-xl border border-slate-800/80">
+          <div class="flex justify-between items-center">
+            <span>Subtotal:</span>
+            <span id="cart-subtotal" class="font-bold text-white font-mono">$ 60.000 ARS</span>
+          </div>
+          <div class="flex justify-between text-sm font-bold text-white pt-2 border-t border-slate-800">
+            <span>Total Final:</span>
+            <span id="cart-total" class="text-cyan-400 font-mono text-base sm:text-lg">$ 60.000 ARS</span>
+          </div>
+        </div>
+        <div id="cart-checkout-actions" class="w-full pt-1"></div>
+        <div class="pt-2 text-center border-t border-slate-800/60">
+          <a href="https://wa.me/5491123065347?text=Hola%20Daniel%2C%20vengo%20de%20la%20p%C3%A1gina%20del%20Curso%20en%20Vivo%20y%20tengo%20una%20consulta..." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 text-[11px] text-emerald-400 hover:text-emerald-300 font-semibold transition-colors py-1">
+            <span>¿Dudas con la inscripción? Consultá por WhatsApp</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MODALS & TOAST ================= -->
+  <div id="syllabus-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div id="syllabus-modal-content" class="w-full flex justify-center"></div>
+  </div>
+  <div id="access-notice-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div id="access-notice-modal-body" class="w-full flex justify-center"></div>
+  </div>
+  <div id="payment-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div id="payment-modal-body" class="w-full flex justify-center"></div>
+  </div>
+  <div id="waitlist-auth-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+    <div id="waitlist-auth-modal-content" class="w-full flex justify-center"></div>
+  </div>
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold transition-all duration-300 flex items-center gap-2 opacity-0 pointer-events-none translate-y-4"></div>
+
+  <script src="./auth.js?v=1.2"></script>
+  <script src="app.js?v=4.8"></script>
+  <script src="./widget-consultas.js?v=1.4"></script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>

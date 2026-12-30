@@ -778,6 +778,7 @@
       state.liveCoupon = 'CLASSROOM30';
       try { sessionStorage.setItem('electrolab_live_coupon', 'CLASSROOM30'); } catch (e) {}
       renderLiveCourses();
+      updateDynamicPriceElements(state.currency);
       updateCartUI();
       renderCartCheckoutAction();
       showToast('Cupón CLASSROOM30 aplicado correctamente.', 'success');
@@ -793,6 +794,7 @@
     state.liveCoupon = '';
     try { sessionStorage.removeItem('electrolab_live_coupon'); } catch (e) {}
     renderLiveCourses();
+    updateDynamicPriceElements(state.currency);
     updateCartUI();
     renderCartCheckoutAction();
     if (reopenModal === 'live') openLiveEnrollModal();
@@ -891,6 +893,7 @@
     updateCatalogBanner();
     renderDigitalGuides();
     renderConsultingSection(state.currency);
+    updateDynamicPriceElements(state.currency);
     updateCurrencyButtons();
     updateCartUI();
     renderCartCheckoutAction();
@@ -1259,16 +1262,70 @@
     updateCatalogBanner();
   }
 
+  // Sincronizar badges/textos estáticos declarativos de precios al cambiar entre ARS y USD
+  function updateDynamicPriceElements(currency = state.currency) {
+    const isArs = currency === 'ARS';
+    const couponActive = isClassroomCouponActive();
+    document.querySelectorAll('[data-price-ars][data-price-usd]').forEach(el => {
+      if (el.hasAttribute('data-coupon-live-price') && couponActive) {
+        el.textContent = isArs ? '$ 42.000 ARS' : 'US$ 28';
+      } else {
+        el.textContent = isArs ? el.getAttribute('data-price-ars') : el.getAttribute('data-price-usd');
+      }
+    });
+  }
+
+  // Renderizar CTA superior del Hero de masterpack.html según moneda
+  function renderMasterpackHeroCta(masterPack, isArs, inCart) {
+    const heroCtaEl = document.getElementById('masterpack-hero-cta');
+    if (!heroCtaEl || !masterPack) return;
+
+    const priceText = isArs ? `$ ${masterPack.priceARS.toLocaleString('es-AR')} ARS` : `US$ ${masterPack.priceUSD}`;
+    const btnText = isArs ? `Comprar con Mercado Pago ($ ${masterPack.priceARS.toLocaleString('es-AR')} ARS)` : `Comprar en Gumroad (US$ ${masterPack.priceUSD})`;
+    const btnClass = isArs ? 'btn-mercadopago' : 'btn-gumroad';
+
+    heroCtaEl.innerHTML = `
+      <div class="bg-slate-950/90 border border-amber-500/40 rounded-3xl p-6 sm:p-7 space-y-4 shadow-2xl">
+        <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+          <span class="text-xs font-mono uppercase tracking-wider text-slate-400">Pago único · Descarga inmediata</span>
+          <span class="text-2xl sm:text-3xl font-heading font-black text-white font-mono">${priceText}</span>
+        </div>
+        ${isArs ? `
+          <button type="button" onclick="pagarConMercadoPago('${masterPack.mpTitle || 'MasterPack 48 Guías PDF'}', ${masterPack.priceARS}, '${masterPack.redirectType || 'guia-megapack'}', event, ['${masterPack.id}'])" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 cursor-pointer ${btnClass}">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span>${btnText}</span>
+          </button>
+        ` : `
+          <a href="${masterPack.linkUSD}" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-xl font-bold text-sm tracking-wide shadow-lg flex items-center justify-center gap-2 cursor-pointer ${btnClass}">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span>${btnText}</span>
+          </a>
+        `}
+        <button type="button" onclick="window.ElectroLab.toggleCart('${masterPack.id}')" class="w-full py-2.5 px-4 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+          inCart
+            ? 'bg-emerald-600 hover:bg-emerald-700 text-white'
+            : 'bg-slate-900 hover:bg-slate-800 text-slate-200 border border-slate-700'
+        }">
+          <span>${inCart ? '✓ En el Carrito' : '+ Agregar al Carrito'}</span>
+        </button>
+        <p class="text-[11px] text-amber-300/90 font-mono text-center">
+          Solo material de lectura en PDF + .ASC · Sin acceso al Aula Virtual
+        </p>
+      </div>
+    `;
+  }
+
   // Prioridad 3: Renderizar MasterPack (Solo material de lectura en PDF — Sin acceso al aula virtual)
   function renderDigitalGuides() {
-    const container = document.getElementById('digital-guides-container');
-    if (!container) return;
-
     const isArs = state.currency === 'ARS';
     const masterPack = DIGITAL_GUIDES[0];
     if (!masterPack) return;
 
     const inCart = state.cart.includes(masterPack.id);
+    renderMasterpackHeroCta(masterPack, isArs, inCart);
+
+    const container = document.getElementById('digital-guides-container');
+    if (!container) return;
     const masterPriceText = isArs ? `$ ${masterPack.priceARS.toLocaleString('es-AR')} ARS` : `US$ ${masterPack.priceUSD}`;
     const masterBtnText = isArs ? `Pagar con Mercado Pago ($ ${masterPack.priceARS.toLocaleString('es-AR')} ARS)` : `Comprar en Gumroad (US$ ${masterPack.priceUSD})`;
     const masterLink = isArs ? masterPack.linkARS : masterPack.linkUSD;
@@ -1408,6 +1465,7 @@
     renderCourses();
     renderDigitalGuides();
     renderConsultingSection(curr);
+    updateDynamicPriceElements(curr);
     updateCartUI();
     renderCartCheckoutAction();
     const payModal = document.getElementById('payment-modal');
